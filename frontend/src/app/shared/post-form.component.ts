@@ -1,0 +1,10 @@
+import {Component,inject,input,output,signal,OnInit} from '@angular/core';
+import {FormsModule} from '@angular/forms';
+import {categories,Discussion,DiscussionsService} from '../services/discussions.service';
+import {errorMessage} from '../services/auth.service';
+@Component({selector:'lac-post-form',imports:[FormsModule],template:`<section class="card editor"><h2>{{post()?'Editar discusión':'Iniciar una discusión'}}</h2><p class="muted small">Comparte una pregunta, un hallazgo o una experiencia con la red.</p><form #form="ngForm" (ngSubmit)="form.valid&&save()"><label>Título *<input name="title" [(ngModel)]="title" required minlength="3" maxlength="200"></label><div class="form-grid"><label>Categoría *<select name="category" [(ngModel)]="category">@for(c of categories;track c[0]){<option [value]="c[0]">{{c[1]}}</option>}</select></label><label>Tags<input name="tags" [(ngModel)]="tags" placeholder="python, análisis"><small>Hasta 10 tags de 40 caracteres, separados por comas.</small></label></div><label>Contenido *<textarea name="content" [(ngModel)]="content" required maxlength="20000" rows="10"></textarea><small>Texto plano. No se ejecuta HTML.</small></label>@if(error()){<p class="error" role="alert">{{error()}}</p>}<button class="primary" [disabled]="busy()||form.invalid">{{busy()?'Guardando…':post()?'Guardar cambios':'Publicar discusión →'}}</button></form></section>`})
+export class PostFormComponent implements OnInit{
+ post=input<Discussion>();saved=output<string>();private api=inject(DiscussionsService);categories=categories;title='';content='';category='GENERAL';tags='';busy=signal(false);error=signal('');
+ ngOnInit(){const p=this.post();if(p){this.title=p.title;this.content=p.content;this.category=p.category;this.tags=p.tags.join(', ');}}
+ async save(){if(this.busy())return;this.busy.set(true);this.error.set('');try{const r=await this.api.save({title:this.title,content:this.content,category:this.category,tags:[...new Set(this.tags.split(',').map(t=>t.trim().toLowerCase()).filter(Boolean))]},this.post()?.id);this.saved.emit(r.id);}catch(e){this.error.set(errorMessage(e));}finally{this.busy.set(false);}}
+}

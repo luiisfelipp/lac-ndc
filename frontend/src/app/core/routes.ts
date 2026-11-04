@@ -1,0 +1,15 @@
+import { Routes } from '@angular/router';
+import { authGuard } from './auth';
+export const routes: Routes = [
+ {path:'trainings',canActivate:[authGuard],loadComponent:()=>import('../pages/trainings.component').then(m=>m.TrainingsComponent)},
+ {path:'discussions',canActivate:[authGuard],loadComponent:()=>import('../pages/discussions.component').then(m=>m.DiscussionsComponent)},
+ {path:'discussions/:id',canActivate:[authGuard],loadComponent:()=>import('../pages/discussion.component').then(m=>m.DiscussionComponent)},
+ {path:'community',canActivate:[authGuard],loadComponent:()=>import('../pages/community.component').then(m=>m.CommunityComponent)},
+ {path:'community/:id',canActivate:[authGuard],loadComponent:()=>import('../pages/ndc.component').then(m=>m.NdcComponent)},
+ { path: 'login', loadComponent: () => import('../pages/login.component').then(m => m.LoginComponent) },
+ { path: 'register', loadComponent: () => import('../pages/register.component').then(m => m.RegisterComponent) },
+ { path: '', canActivate: [authGuard], loadComponent: () => import('../pages/home.component').then(m => m.HomeComponent) },
+ { path: 'profile', canActivate: [authGuard], loadComponent: () => import('../pages/profile.component').then(m => m.ProfileComponent) },
+ { path: 'members/:id', canActivate: [authGuard], loadComponent: () => import('../pages/member.component').then(m => m.MemberComponent) },
+ { path: '**', loadComponent: () => import('../pages/not-found.component').then(m => m.NotFoundComponent) }
+];

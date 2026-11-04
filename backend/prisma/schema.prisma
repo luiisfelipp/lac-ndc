@@ -1,0 +1,130 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+enum Role {
+  USER
+  ADMIN
+}
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  email        String   @unique @db.VarChar(254)
+  passwordHash String
+  role         Role     @default(USER)
+  fullName     String   @db.VarChar(120)
+  country      String   @db.VarChar(100)
+  position     String   @default("") @db.VarChar(120)
+  institution  String   @default("") @db.VarChar(180)
+  avatarUrl    String?  @db.VarChar(2048)
+  biography    String   @default("") @db.VarChar(2000)
+  expertise    String[] @default([])
+  technologies String[] @default([])
+  interests    String[] @default([])
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  sessions     Session[]
+  ndcId        String? @db.Uuid
+  ndc          Ndc? @relation(fields: [ndcId], references: [id], onDelete: SetNull)
+  posts Post[]
+  comments Comment[]
+  likes PostLike[]
+  trainings Training[]
+  @@index([ndcId])
+}
+model Ndc {
+  id String @id @default(uuid()) @db.Uuid
+  name String @db.VarChar(180)
+  country String @db.VarChar(100)
+  institution String @db.VarChar(180)
+  description String @db.VarChar(3000)
+  website String? @db.VarChar(2048)
+  createdAt DateTime @default(now())
+  members User[]
+  @@unique([name, country])
+}
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  @@index([userId])
+  @@index([expiresAt])
+}
+enum Category {
+ SEISMOLOGY
+ HYDROACOUSTICS
+ INFRASOUND
+ RADIONUCLIDE
+ SOFTWARE_IT
+ DATA_ANALYSIS
+ TRAINING
+ GENERAL
+}
+model Post {
+ id String @id @default(uuid()) @db.Uuid
+ title String @db.VarChar(200)
+ content String @db.VarChar(20000)
+ category Category
+ tags String[] @default([])
+ authorId String @db.Uuid
+ author User @relation(fields:[authorId],references:[id],onDelete:Cascade)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ comments Comment[] @relation("PostComments")
+ likes PostLike[]
+ acceptedAnswerId String? @unique @db.Uuid
+ acceptedAnswer Comment? @relation("AcceptedAnswer",fields:[acceptedAnswerId],references:[id],onDelete:SetNull)
+ @@index([createdAt])
+ @@index([category])
+ @@index([authorId])
+ @@index([tags],type:Gin)
+}
+model Comment {
+ id String @id @default(uuid()) @db.Uuid
+ content String @db.VarChar(10000)
+ authorId String @db.Uuid
+ author User @relation(fields:[authorId],references:[id],onDelete:Cascade)
+ postId String @db.Uuid
+ post Post @relation("PostComments",fields:[postId],references:[id],onDelete:Cascade)
+ parentId String? @db.Uuid
+ parent Comment? @relation("Replies",fields:[parentId],references:[id],onDelete:Cascade)
+ replies Comment[] @relation("Replies")
+ acceptedFor Post? @relation("AcceptedAnswer")
+ createdAt DateTime @default(now())
+ @@index([postId,createdAt])
+ @@index([authorId])
+ @@index([parentId])
+}
+model PostLike {
+ postId String @db.Uuid
+ userId String @db.Uuid
+ post Post @relation(fields:[postId],references:[id],onDelete:Cascade)
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ @@id([postId,userId])
+ @@index([userId])
+}
+enum TrainingMode {
+ ONSITE
+ ONLINE
+ HYBRID
+}
+model Training {
+ id String @id @default(uuid()) @db.Uuid
+ title String @db.VarChar(200)
+ description String @db.VarChar(10000)
+ startsAt DateTime @db.Timestamptz(3)
+ timeSpecified Boolean @default(false)
+ mode TrainingMode
+ institution String @db.VarChar(180)
+ registrationUrl String? @db.VarChar(2048)
+ creatorId String @db.Uuid
+ creator User @relation(fields:[creatorId],references:[id],onDelete:Cascade)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ @@index([startsAt])
+ @@index([creatorId])
+}

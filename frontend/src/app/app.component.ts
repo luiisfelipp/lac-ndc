@@ -1,0 +1,24 @@
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AuthService, errorMessage } from './services/auth.service';
+@Component({ selector: 'app-root', imports: [RouterLink, RouterLinkActive, RouterOutlet], template: `
+ <header class="site-header"><div class="nav-wrap"><a class="brand" routerLink="/" aria-label="LAC, inicio"><span class="brand-mark">LAC<span class="brand-dot"></span></span><span class="brand-sub">NDC COMMUNITY</span></a>
+ <button class="mobile-toggle secondary" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-controls="main-navigation">{{menuOpen()?'Cerrar ✕':'Menú ☰'}}</button>
+ <nav id="main-navigation" aria-label="Navegación principal" [class.mobile-open]="menuOpen()" (click)="menuOpen.set(false)">
+ @if (auth.signedIn()) {
+ <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+ <a routerLink="/discussions" routerLinkActive="active">Discussions</a>
+ <a routerLink="/trainings" routerLinkActive="active">Trainings</a>
+ <a routerLink="/profile" routerLinkActive="active">Profile</a>
+ <a routerLink="/community" routerLinkActive="active">Community</a>
+ <button class="nav-logout" (click)="logout()" [disabled]="busy()">{{ busy() ? 'Saliendo…' : 'Logout ↗' }}</button>
+ } @else { <a routerLink="/login" routerLinkActive="active">Iniciar sesión</a><a routerLink="/register" class="nav-register">Crear cuenta <span>↗</span></a> }
+ </nav></div></header>
+ @if (error()) { <div class="global-error" role="alert">{{ error() }}</div> }
+ <main id="main"><router-outlet /></main>
+ <footer><span class="footer-brand">LAC <span>·</span> NDC Community</span><span>Latin America & the Caribbean</span><span>Conocimiento que nos conecta.</span></footer>
+` })
+export class AppComponent {
+ readonly auth = inject(AuthService); private router = inject(Router); busy = signal(false); error = signal('');menuOpen=signal(false);
+ async logout() { this.busy.set(true); this.error.set(''); try { await this.auth.logout(); await this.router.navigate(['/login']); } catch(e) { this.error.set(errorMessage(e)); } finally { this.busy.set(false); } }
+}

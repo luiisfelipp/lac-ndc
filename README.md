@@ -1,0 +1,152 @@
+﻿# LAC · Latin America and Caribbean NDC Community
+
+Plataforma profesional para los Centros Nacionales de Datos de Latinoamérica y el Caribe. **Fases 1–5 implementadas y verificadas progresivamente**; aplicación local, sin despliegue. Consulta [verificación por fases](docs/phase-checks.md).
+
+## Arquitectura y stack
+
+Monorepo npm con frontend y backend independientes. Angular 21.2 standalone con rutas diferidas, TypeScript 5.9, NestJS 11 REST, PostgreSQL 18 y Prisma 6.19. Versiones exactas en `package-lock.json`. Node 22.12–22.x; se utilizó Node 22.16. Angular: [compatibilidad oficial](https://angular.dev/reference/versions). Prisma: [requisitos oficiales](https://www.prisma.io/docs/orm/v6/reference/system-requirements). No usa SQLite ni un backend simulado.
+
+```text
+backend/src/
+  auth/       JWT, sesiones revocables, guards de autenticación y roles
+  users/      Perfiles y búsqueda de profesionales
+  ndcs/       Directorio, miembros y administración de NDCs
+  posts/      Discusiones, filtros, likes y respuestas aceptadas
+  comments/   Comentarios, respuestas y moderación
+  trainings/  Capacitaciones, fechas, filtros y permisos
+  prisma/     Cliente compartido
+backend/prisma/   Esquema, cuatro migraciones aditivas y seed explícito
+backend/test/     Seguridad y pruebas HTTP con PostgreSQL
+frontend/src/app/
+  core/       Rutas, guard e interceptor
+  services/   Clientes REST y estado de sesión
+  shared/     Avatar, formularios, PostCard, TrainingCard y directorio
+  pages/      Inicio, acceso, perfiles, comunidad, discusiones y trainings
+scripts/      Preparación y comprobación de la demo local
+```
+
+## Funcionalidades implementadas
+
+- Registro, login, logout, roles USER/ADMIN y rutas protegidas. Contraseñas Argon2id; JWT HS256 de 8 horas en cookie HttpOnly, SameSite=Lax, Secure en producción. Sesiones en PostgreSQL: logout revoca el token; roles vigentes se leen de la base.
+- Perfiles profesionales: nombre, correo privado, país, cargo, institución, NDC, avatar HTTPS, biografía, expertise, tecnologías, intereses y fecha de incorporación. Cada usuario edita solo su perfil. Perfiles públicos y directorio autenticados excluyen correo, rol, hash y sesiones.
+- Community: NDCs y sus miembros, enlaces a perfiles, filtros y conteos reales. Registro/perfil permiten elegir NDC existente. ADMIN puede crear/editar NDCs y buscar/asignar miembros sin duplicar cuentas. Se rechazan NDCs duplicados por nombre/país ignorando mayúsculas y espacios exteriores.
+- Discussions: creación, edición y eliminación con permisos de autor/ADMIN; búsqueda por título/contenido, categorías, tags, orden recientes/populares y paginación desde backend. Likes idempotentes con clave única. Comentarios y respuestas; eliminación propia o moderación ADMIN.
+- Accepted Answers: solo el autor del post puede aceptar/quitar una respuesta del mismo post; una por publicación. Se destaca visualmente y se limpia al borrar la respuesta.
+- Trainings: CRUD, permisos de creador/ADMIN, búsqueda, filtros por modalidad y próximas/anteriores, paginación, fecha y hora opcional, institución y enlace de información. Instantes con zona explícita; fechas sin hora conservan su día calendario.
+- Home: hero, creación contextual de discusión, discusiones recientes/populares, próximas capacitaciones, NDCs, actividad derivada de publicaciones reales y accesos rápidos. Estados vacíos y errores independientes por sección; no inventa estadísticas ni actividad.
+- Diseño responsive, menú móvil accesible, formularios reutilizables, estados de carga/error/éxito y confirmación antes de eliminar. Navbar: Home, Discussions, Trainings, Community, Profile y Logout; creación de discusiones en Home/Discussions.
+
+## Demo lista para probar en este equipo
+
+Se preparó una base **separada** `lac_ndc_demo` en PostgreSQL local, puerto **55433**, autenticación SCRAM y escucha solo en loopback. La configuración está en `backend/.env`, excluida de Git. Hay dos cuentas: `admin@lac.example` y `member@lac.example`; las contraseñas aleatorias se consultan en `SEED_ADMIN_PASSWORD` y `SEED_MEMBER_PASSWORD` de ese archivo.
+
+```powershell
+# Desde la raíz; inicia/reutiliza exclusivamente el cluster demo
+npm.cmd run demo:db
+npm.cmd run db:migrate
+npm.cmd run db:seed
+# En terminales separadas:
+npm.cmd run start:backend
+npm.cmd run start:frontend
+```
+
+Abre **http://localhost:4200**. `npm.cmd run demo:check` verifica login de ambas cuentas, rutas/proxy y permisos. `npm.cmd run demo:db:stop` detiene solo el PostgreSQL demo. El script usa `C:/Program Files/PostgreSQL/18/bin`; cambia `PG_BIN` para otra instalación. No modifica el servicio PostgreSQL existente, no sobrescribe `.env` y no resetea contraseñas. La demo contiene cuentas y un NDC identificados como ficticios; no inventa miembros reales, discusiones ni capacitaciones.
+
+## Instalación en otro entorno
+
+Requisitos: Node 22.12–22.x, npm 10 y PostgreSQL. Docker Compose es opcional. En PowerShell usa `npm.cmd` si la política bloquea `npm.ps1`.
+
+```powershell
+npm.cmd ci
+Copy-Item backend/.env.example backend/.env
+```
+
+Configura `backend/.env` con una base vacía y un usuario PostgreSQL con permisos. Genera un secreto JWT:
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+npm.cmd run db:generate
+npm.cmd run db:migrate
+```
+
+Alternativamente, copia `.env.example` a `.env` raíz, define `POSTGRES_PASSWORD`, usa esa misma contraseña (codificada como URL) en `DATABASE_URL` y ejecuta `docker compose up -d`. Compose publica solo `127.0.0.1:5432`. Después ejecuta los mismos comandos de Prisma. Las dos aplicaciones se inician con los comandos de la demo. Angular redirige `/api` a `127.0.0.1:3000`; abre el hostname `localhost` para coincidir con el origen permitido.
+
+## Variables de entorno
+
+El backend carga `backend/.env` mediante sus scripts workspace; variables del proceso tienen prioridad.
+
+| Variable | Uso |
+| --- | --- |
+| `DATABASE_URL` | Obligatoria. `postgresql://usuario:clave@localhost:5432/lac_ndc?schema=public` |
+| `JWT_SECRET` | Obligatoria. Al menos 32 caracteres aleatorios; se rechaza el ejemplo |
+| `FRONTEND_ORIGIN` | Origen exacto, por defecto `http://localhost:4200` |
+| `PORT` | Backend, por defecto 3000; escucha en 127.0.0.1 |
+| `NODE_ENV` | development local; production activa cookies Secure |
+| `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | Cuenta ADMIN demo opcional; clave de al menos 12 caracteres |
+| `SEED_MEMBER_EMAIL`, `SEED_MEMBER_PASSWORD` | Cuenta USER demo opcional; clave de al menos 12 caracteres |
+| `SEED_DEMO_NDCS` | `true` crea un NDC ficticio explícito y afilia cuentas demo nuevas |
+| `PG_BIN` | Solo script demo: carpeta de binarios PostgreSQL |
+
+`POSTGRES_PASSWORD` en `.env` raíz es exclusivamente para Compose. No hay secretos en el frontend ni tokens en localStorage.
+
+## Modelos y migraciones
+
+- **User**: UUID, email único normalizado, hash, rol, datos profesionales, arrays de expertise/tecnologías/intereses, fechas y FK nullable Ndc. País es texto; no existe Country.
+- **Session**: UUID, FK User, expiración y creación. Índices de usuario/expiración.
+- **Ndc**: UUID, nombre, país, institución, descripción, web y creación; muchos usuarios. Unicidad de nombre/país, incluida forma normalizada.
+- **Post**: UUID, título, contenido, autor, categoría enum, tags, fechas y FK opcional de respuesta aceptada. Índices de autor, categoría, creación y GIN de tags.
+- **Comment**: UUID, post, autor, contenido, fecha y padre opcional para respuestas. Borrado en cascada de respuestas.
+- **PostLike**: PK compuesta post/usuario que evita duplicados.
+- **Training**: UUID, título, descripción, instante TIMESTAMPTZ, indicador de hora opcional, modalidad enum, institución, enlace, creador y fechas.
+
+Migraciones versionadas en `backend/prisma/migrations`. `db:migrate` usa **migrate deploy**; conserva datos existentes y no resetea bases. Para futuros cambios, usa `npx prisma migrate dev --name nombre` desde `backend` solo sobre una base de desarrollo; revisa y versiona el SQL. No uses db push en producción.
+
+El seed es optativo e idempotente: sin `SEED_*` no crea cuentas; nunca sobrescribe claves, roles o perfiles existentes. Usa un email nuevo para crear el administrador inicial. El registro público siempre crea USER. `SEED_DEMO_NDCS=true` habilita solo datos marcados como demostración; discusiones y trainings comienzan vacíos.
+
+## API REST
+
+Prefijo `/api`. Todas las rutas requieren sesión salvo login, registro y el directorio mínimo de opciones NDC para registro. Todos los métodos de escritura requieren `Origin` igual a `FRONTEND_ORIGIN` y `Content-Type: application/json`, incluidos DELETE/logout con cuerpo `{}`. La identidad siempre se obtiene del JWT y su sesión; DTOs rechazan campos no permitidos.
+
+| Método | Endpoint | Comportamiento |
+| --- | --- | --- |
+| POST | `/auth/register`, `/auth/login`, `/auth/logout` | Registro 201, login 200, logout 204 con revocación |
+| GET/PATCH | `/users/me` | Leer/editar exclusivamente perfil propio |
+| GET | `/users/:id` | Perfil público de cualquier miembro |
+| GET | `/users` | Búsqueda por `q`, `country`, `ndcId`, `expertise`, `page`, `limit` |
+| GET | `/users/admin/summary` | ADMIN; conteo real de usuarios |
+| GET | `/ndcs/options` | Público: solo ID/nombre/país |
+| GET | `/ndcs`, `/ndcs/:id` | Directorio y detalle con miembros públicos |
+| POST/PATCH | `/ndcs`, `/ndcs/:id` | ADMIN; crear/editar |
+| PATCH | `/ndcs/members/:userId` | ADMIN; `{ndcId}` o `{ndcId:null}` |
+| GET/POST | `/posts` | Listar/crear discusiones |
+| GET/PATCH/DELETE | `/posts/:id` | Leer/editar/eliminar con propiedad o moderación |
+| PUT/DELETE | `/posts/:id/like` | Dar/quitar like idempotente |
+| PUT | `/posts/:id/accepted-answer` | Solo autor; `{commentId}` o `{commentId:null}` |
+| GET/POST | `/posts/:id/comments` | Listar/publicar; `{content,parentId?}` |
+| DELETE | `/comments/:id` | Autor del comentario o ADMIN; elimina descendientes |
+| GET/POST | `/trainings` | Listar/crear capacitaciones |
+| GET/PATCH/DELETE | `/trainings/:id` | Leer/editar/eliminar con permisos |
+
+Detalles: [Discussions y comentarios](backend/src/posts/README.md), [Trainings](backend/src/trainings/README.md). Paginación con `page` 1–10000 y `limit` 1–50; respuestas `{items,total,page,limit}`. Expertise se filtra por elemento exacto; búsqueda de texto y país ignoran mayúsculas. Formularios profesionales envían datos completos: nombre, país, cargo, institución, biografía, arrays y avatar/NDC opcionales. Email y rol no se editan.
+
+Errores HTTP: 400 validación, 401 sesión inválida, 403 permisos/origen, 404 recurso inexistente, 409 duplicado y 429 límite por IP de 60 solicitudes/minuto por endpoint. Limitación en memoria. Proyecciones públicas protegen email, rol, hashes y sesiones.
+
+## Build y tests
+
+```powershell
+npm.cmd run build
+npm.cmd test
+# HTTP: una base aparte cuyo nombre contenga lac_ndc_test
+$env:DATABASE_URL='postgresql://usuario:clave@localhost:5432/lac_ndc_test?schema=public'
+npm.cmd run db:migrate
+npm.cmd run test:integration
+Remove-Item Env:DATABASE_URL
+```
+
+Las pruebas de integración rechazan conexiones sin identificador `lac_ndc_test`, crean usuarios con correos únicos y eliminan solo sus propios datos. Cubren privacidad, autenticación, afiliaciones, roles, propiedad, likes concurrentes, respuestas aceptadas, fechas/filtros de trainings y búsqueda profesional. Frontend verifica formularios, sesión, dashboard y navegación accesible. Resultados y límites de inspección visual en [verificación por fases](docs/phase-checks.md).
+
+## Producción y pendientes
+
+Build backend en `backend/dist`, frontend en `frontend/dist/lac/browser`. Inicia API con `npm.cmd run start -w backend`; sirve Angular con fallback SPA a `index.html` y reverse proxy del mismo origen para `/api`. Requiere HTTPS, `NODE_ENV=production` y `FRONTEND_ORIGIN` exacto. No hay despliegue configurado.
+
+Pendientes fuera de las fases entregadas: recuperación/verificación de correo, cambio de contraseña, subida de imágenes (solo URL HTTPS), limpieza programada de sesiones vencidas, limitación distribuida, auditoría de moderación y validación visual en navegadores/dispositivos reales. La expiración se valida aunque no se eliminen físicamente sesiones antiguas. No hay notificaciones o mensajes privados implementados.
