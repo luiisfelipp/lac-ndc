@@ -1,0 +1,15 @@
+import {TestBed} from '@angular/core/testing';
+import {signal} from '@angular/core';
+import {provideRouter} from '@angular/router';
+import {describe,it,expect,vi} from 'vitest';
+import {RegionComponent} from './region.component';
+import {RegionalContributionsComponent} from '../shared/regional-contributions.component';
+import {RegionService} from '../services/region.service';
+import {AuthService} from '../services/auth.service';
+const country={code:'CL',country:'Chile',description:'Documentary profile, not yet reviewed.',institutions:['Institution from the source'],facilities:[],reportedNeeds:[],context:[],sources:[],revision:1,ndcInstitution:null,validation:null};
+function setup(){const api={countries:vi.fn().mockResolvedValue([country]),baseline:vi.fn().mockResolvedValue(null),contributions:vi.fn().mockResolvedValue({items:[],total:0,page:1,limit:20}),contribute:vi.fn().mockResolvedValue({id:'c'})};TestBed.configureTestingModule({imports:[RegionComponent,RegionalContributionsComponent],providers:[provideRouter([]),{provide:RegionService,useValue:api},{provide:AuthService,useValue:{user:signal({id:'u',role:'USER'})}}]});return api;}
+describe('Regional evidence and collaboration interface',()=>{
+ it('shows documentary uncertainty rather than invented NDC affiliation or station absence',async()=>{setup();const f=TestBed.createComponent(RegionComponent);await f.whenStable();f.detectChanges();expect(f.nativeElement.textContent).toContain('Responsable NDC por confirmar');expect(f.nativeElement.textContent).toContain('Ausencia de información no significa ausencia de NDC');expect(f.nativeElement.querySelector('a[href="/region/CL"]')).not.toBeNull();});
+ it('does not expose moderation filters to normal members',async()=>{setup();const f=TestBed.createComponent(RegionalContributionsComponent);await f.whenStable();f.detectChanges();expect(f.nativeElement.textContent).not.toContain('Pendientes de revisión');expect(f.nativeElement.textContent).not.toContain('Aprobar y publicar');expect(f.nativeElement.textContent).toContain('Mis aportes y su estado');});
+ it('submits a request with its country context and leaves it pending review',async()=>{const api=setup();const f=TestBed.createComponent(RegionalContributionsComponent);f.componentRef.setInput('profileCode','CL');await f.whenStable();f.detectChanges();const textarea=f.nativeElement.querySelector('textarea[name="content"]') as HTMLTextAreaElement;textarea.value='Requesting a regional training partner.';textarea.dispatchEvent(new Event('input',{bubbles:true}));await f.whenStable();const form=f.nativeElement.querySelector('details form') as HTMLFormElement;form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));await f.whenStable();expect(api.contribute).toHaveBeenCalledWith({kind:'NEED',theme:'GENERAL',profileCode:'CL',content:'Requesting a regional training partner.'});expect(f.nativeElement.textContent).toContain('Será visible para la comunidad cuando otro administrador lo apruebe.');});
+});

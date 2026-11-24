@@ -11,9 +11,12 @@ enum Role {
 }
 model User {
   id           String   @id @default(uuid()) @db.Uuid
-  email        String   @unique @db.VarChar(254)
-  passwordHash String
+  email        String?  @unique @db.VarChar(254)
+  passwordHash String?
   role         Role     @default(USER)
+  isProvisional Boolean @default(false)
+  importKey String? @unique @db.VarChar(128)
+  importProvenance Json?
   fullName     String   @db.VarChar(120)
   country      String   @db.VarChar(100)
   position     String   @default("") @db.VarChar(120)
@@ -25,6 +28,12 @@ model User {
   interests    String[] @default([])
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+  learningEnrollments LearningEnrollment[]
+  learningReviews LearningEvidence[] @relation("Reviewer")
+  regionalContributions RegionalContribution[] @relation("RegionalAuthor")
+  regionalReviews RegionalContribution[] @relation("RegionalReviewer")
+  regionalProfileChanges RegionalProfileChange[]
+  regionalValidations RegionalValidation[]
   sessions     Session[]
   ndcId        String? @db.Uuid
   ndc          Ndc? @relation(fields: [ndcId], references: [id], onDelete: SetNull)
@@ -35,6 +44,8 @@ model User {
   @@index([ndcId])
 }
 model Ndc {
+  isProvisional Boolean @default(false)
+  importKey String? @unique @db.VarChar(100)
   id String @id @default(uuid()) @db.Uuid
   name String @db.VarChar(180)
   country String @db.VarChar(100)
@@ -127,4 +138,149 @@ model Training {
  updatedAt DateTime @updatedAt
  @@index([startsAt])
  @@index([creatorId])
+}
+
+enum TechnicalRole {
+ NDC_ANALYST
+ STATION_OPERATOR
+ STATION_MANAGER
+}
+enum EvidenceStatus {
+ PENDING
+ APPROVED
+ REJECTED
+}
+model LearningPath {
+ id String @id @default(uuid()) @db.Uuid
+ slug String @unique @db.VarChar(120)
+ title String @db.VarChar(180)
+ description String @db.VarChar(3000)
+ technicalRole TechnicalRole
+ createdAt DateTime @default(now())
+ steps LearningStep[]
+ enrollments LearningEnrollment[]
+}
+model LearningStep {
+ id String @id @default(uuid()) @db.Uuid
+ pathId String @db.Uuid
+ path LearningPath @relation(fields:[pathId],references:[id],onDelete:Restrict)
+ position Int
+ title String @db.VarChar(180)
+ objective String @db.VarChar(3000)
+ evidencePrompt String @db.VarChar(3000)
+ resourceUrl String @db.VarChar(2048)
+ accessNote String @db.VarChar(500)
+ reviewDays Int?
+ evidence LearningEvidence[]
+ @@unique([pathId,position])
+}
+model LearningEnrollment {
+ id String @id @default(uuid()) @db.Uuid
+ userId String @db.Uuid
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ pathId String @db.Uuid
+ path LearningPath @relation(fields:[pathId],references:[id],onDelete:Restrict)
+ createdAt DateTime @default(now())
+ evidence LearningEvidence[]
+ @@unique([userId,pathId])
+ @@index([pathId])
+}
+model LearningEvidence {
+ id String @id @default(uuid()) @db.Uuid
+ enrollmentId String @db.Uuid
+ enrollment LearningEnrollment @relation(fields:[enrollmentId],references:[id],onDelete:Cascade)
+ stepId String @db.Uuid
+ step LearningStep @relation(fields:[stepId],references:[id],onDelete:Restrict)
+ evidence String @db.VarChar(6000)
+ status EvidenceStatus @default(PENDING)
+ feedback String? @db.VarChar(3000)
+ reviewerId String? @db.Uuid
+ reviewer User? @relation("Reviewer",fields:[reviewerId],references:[id],onDelete:SetNull)
+ submittedAt DateTime @default(now())
+ reviewedAt DateTime?
+ @@index([enrollmentId,stepId])
+ @@index([status,submittedAt])
+}
+
+enum RegionalContributionKind {
+ CORRECTION
+ NEED
+ OFFER
+ WORKSHOP
+}
+enum RegionalReviewStatus {
+ PENDING
+ APPROVED
+ REJECTED
+}
+model RegionalDataset {
+ id String @id @db.VarChar(100)
+ metadata Json
+ importedAt DateTime @default(now())
+}
+model RegionalProfile {
+ code String @id @db.VarChar(2)
+ country String @unique @db.VarChar(100)
+ description String @db.VarChar(4000)
+ ndcInstitution String? @db.VarChar(500)
+ institutions Json
+ facilities Json
+ reportedNeeds Json
+ context Json
+ sources Json
+ revision Int @default(1)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ contributions RegionalContribution[]
+ changeHistory RegionalProfileChange[]
+ validations RegionalValidation[]
+}
+model RegionalContribution {
+ id String @id @default(uuid()) @db.Uuid
+ profileCode String? @db.VarChar(2)
+ profile RegionalProfile? @relation(fields:[profileCode],references:[code],onDelete:Restrict)
+ kind RegionalContributionKind
+ theme String @db.VarChar(40)
+ content String @db.VarChar(4000)
+ changes Json?
+ baseRevision Int?
+ status RegionalReviewStatus @default(PENDING)
+ authorId String? @db.Uuid
+ author User? @relation("RegionalAuthor",fields:[authorId],references:[id],onDelete:SetNull)
+ reviewerId String? @db.Uuid
+ reviewer User? @relation("RegionalReviewer",fields:[reviewerId],references:[id],onDelete:SetNull)
+ feedback String? @db.VarChar(3000)
+ createdAt DateTime @default(now())
+ reviewedAt DateTime?
+ @@index([status,createdAt])
+ @@index([profileCode])
+ @@index([authorId])
+ @@index([reviewerId])
+}
+model RegionalValidation {
+ id String @id @default(uuid()) @db.Uuid
+ profileCode String @db.VarChar(2)
+ profile RegionalProfile @relation(fields:[profileCode],references:[code],onDelete:Restrict)
+ revision Int
+ note String @db.VarChar(3000)
+ validatorId String? @db.Uuid
+ validator User? @relation(fields:[validatorId],references:[id],onDelete:SetNull)
+ createdAt DateTime @default(now())
+ @@index([profileCode,revision])
+ @@index([validatorId])
+}
+model RegionalProfileChange {
+ id String @id @default(uuid()) @db.Uuid
+ profileCode String @db.VarChar(2)
+ profile RegionalProfile @relation(fields:[profileCode],references:[code],onDelete:Restrict)
+ revision Int
+ before Json
+ after Json
+ reason String @db.VarChar(3000)
+ sourceNote String @db.VarChar(2000)
+ actorId String? @db.Uuid
+ actor User? @relation(fields:[actorId],references:[id],onDelete:SetNull)
+ createdAt DateTime @default(now())
+ @@unique([profileCode,revision])
+ @@index([actorId])
 }

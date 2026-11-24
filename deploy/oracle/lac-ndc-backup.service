@@ -1,0 +1,7 @@
+[Unit]
+Description=Backup LAC PostgreSQL database
+After=postgresql.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/lac-ndc-backup
+UMask=0077

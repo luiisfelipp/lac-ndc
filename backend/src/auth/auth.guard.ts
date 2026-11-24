@@ -15,8 +15,8 @@ export class AuthGuard implements CanActivate {
       if (typeof token !== 'string') throw new Error();
       const payload = await this.jwt.verifyAsync<{ sub: string; sid: string }>(token, { algorithms: ['HS256'] });
       if (typeof payload.sub !== 'string' || typeof payload.sid !== 'string') throw new Error();
-      const session = await this.prisma.session.findUnique({ where: { id: payload.sid }, include: { user: { select: { role: true } } } });
-      if (!session || session.userId !== payload.sub || session.expiresAt <= new Date()) throw new Error();
+      const session = await this.prisma.session.findUnique({ where: { id: payload.sid }, include: { user: { select: { role: true, isProvisional: true } } } });
+      if (!session || session.user.isProvisional || session.userId !== payload.sub || session.expiresAt <= new Date()) throw new Error();
       request.user = { id: payload.sub, sid: payload.sid, role: session.user.role };
       return true;
     } catch { throw new UnauthorizedException('Inicia sesión para continuar.'); }

@@ -1,6 +1,9 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './auth';
 export const routes: Routes = [
+ {path:'region',canActivate:[authGuard],loadComponent:()=>import('../pages/region.component').then(m=>m.RegionComponent)},
+ {path:'region/:code',canActivate:[authGuard],loadComponent:()=>import('../pages/regional-country.component').then(m=>m.RegionalCountryComponent)},
+ {path:'onboarding',canActivate:[authGuard],loadComponent:()=>import('../pages/onboarding.component').then(m=>m.OnboardingComponent)},
  {path:'trainings',canActivate:[authGuard],loadComponent:()=>import('../pages/trainings.component').then(m=>m.TrainingsComponent)},
  {path:'discussions',canActivate:[authGuard],loadComponent:()=>import('../pages/discussions.component').then(m=>m.DiscussionsComponent)},
  {path:'discussions/:id',canActivate:[authGuard],loadComponent:()=>import('../pages/discussion.component').then(m=>m.DiscussionComponent)},

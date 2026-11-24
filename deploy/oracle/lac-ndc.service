@@ -1,0 +1,28 @@
+[Unit]
+Description=LAC NDC Community API
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=lacndc
+Group=lacndc
+WorkingDirectory=/opt/lac-ndc/current/backend
+EnvironmentFile=/etc/lac-ndc/backend.env
+Environment=NODE_OPTIONS=--max-old-space-size=192
+Environment=UV_THREADPOOL_SIZE=1
+ExecStart=/usr/local/bin/node /opt/lac-ndc/current/backend/dist/main.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+MemoryHigh=256M
+MemoryMax=320M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0027
+SyslogIdentifier=lac-ndc
+
+[Install]
+WantedBy=multi-user.target

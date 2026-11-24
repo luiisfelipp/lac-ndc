@@ -15,3 +15,30 @@ Build Angular/NestJS correcto; 24 pruebas exitosas (5 backend, 4 frontend, 15 HT
 ## Fase 4
 
 Build Angular/NestJS y tipado de seed/tests correctos; 28 pruebas exitosas (5 backend, 4 frontend, 19 HTTP). CRUD de capacitaciones con permisos de creador/ADMIN, validación de fechas/URLs y filtros por texto, modalidad y próximas/anteriores. Fechas con hora usan TIMESTAMPTZ y zona explícita; las fechas sin hora conservan su día calendario. [API y modelos](../backend/src/trainings/README.md).
+
+## Extensión de onboarding — 16 de noviembre de 2026
+
+Build Angular/NestJS y tipado de seed/tests correctos. Total actual: 47 pruebas exitosas (9 unitarias backend, 26 HTTP y 12 frontend). Las 12 pruebas nuevas cubren cálculo de vigencia, validación, permisos, prerequisitos, no autoaprobación, decisiones no sobrescribibles y envío real del formulario. Se repitieron las 5 HTTP de onboarding tras ajustar su limpieza de datos.
+
+Migración aditiva aplicada en lac_ndc_test y lac_ndc_demo; sin reset de usuarios o contenido. Seed optativo de tres rutas piloto ejecutado dos veces sin cambios a rutas existentes. Sin dependencias nuevas. Se conserva la limitación de revisión visual: no se hizo inspección en navegador ni dispositivos reales en esta entrega. El seguimiento de vigencia no se presenta como medición validada de retención ni certificación.
+
+[Fuentes, matriz propuesta, alcance y pendientes](onboarding-framework.md).
+## Extensión de cooperación regional — 17 de noviembre de 2026
+
+Build correcto; 57 pruebas exitosas (12 unitarias backend, 30 HTTP y 15 frontend). Se verificaron privacidad del diagnóstico, moderación, correcciones con control de versión, caducidad de revisión al cambiar una ficha y formularios. Migración aditiva aplicada en prueba/demo; seed repetido sin duplicación. Comprobación HTTP de ambas cuentas demo a través de Angular correcta. Revisión visual no realizada. [Fuentes y alcance](regional-data-and-collaboration.md).
+
+## Gestión del directorio e identidad visual — 17 de noviembre de 2026
+
+Build y tipos correctos; 65 pruebas exitosas (12 unitarias backend, 35 HTTP, 18 frontend). Comprobados permisos, historial y concurrencia de ediciones, preview y conflicto de versión. Migración aplicada en prueba/demo; corrección AS018 por API con respaldo; reinicio local para servir el tema actualizado. Inspección visual de navegador pendiente por falta de herramienta. [Detalles](directory-stewardship-and-design.md).
+
+## Miembros provisionales y UTF-8 — 17 de noviembre de 2026
+
+Build correcto; 73 pruebas exitosas (12 unitarias backend, 40 HTTP y 21 frontend). Importación demo: 35 perfiles y 12 agrupaciones; repetición sin altas. Comprobados aislamiento de acceso, privacidad, no sobrescritura, rollback y etiquetas provisionales. Contactos privados excluidos de Git; tildes y demo HTTP verificados. [Detalle](provisional-members.md).
+
+## Demo Oracle - 18 de noviembre de 2026
+
+Despliegue HTTPS en lac-ctbt.com, con PostgreSQL dedicado y servicio systemd junto al sitio existente. Build correcto; 12 pruebas unitarias backend y 21 frontend repetidas con éxito. Login de ambas cuentas, permisos, privacidad, datos y revocación verificados por HTTPS desde servidor y equipo local. Respaldo restaurado en base temporal y reinicio del servicio verificados. No se ejecutaron pruebas de carga ni inspección visual. [Operación y límites](oracle-demo-deployment.md).
+
+## GitHub Actions - 23 de noviembre de 2026
+
+Workflow para main y comprobaciones de pull requests; compilación separada de despliegue SSH restringido. Validación local: build y 33 pruebas de aplicación correctas, más seis comprobaciones de archivos de despliegue. Cuenta dedicada verificada: admite status y rechaza comandos arbitrarios. Configuración remota y publicación del código y fichas agregadas autorizadas explícitamente por el usuario. Contactos privados, secretos y respaldos excluidos de Git. El resultado de las pruebas HTTP y el despliegue automático se registra en GitHub Actions.

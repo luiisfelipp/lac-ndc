@@ -4,6 +4,8 @@ import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 export function setup(app: INestApplication) {
   const origin = process.env.FRONTEND_ORIGIN || 'http://localhost:4200';
+  // Only the local reverse proxy may supply the client IP used by rate limiting.
+  app.getHttpAdapter().getInstance().set('trust proxy', 'loopback');
   app.setGlobalPrefix('api');
   app.use(helmet());
   app.use(cookieParser());

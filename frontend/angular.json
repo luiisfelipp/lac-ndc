@@ -19,7 +19,8 @@
             "styles": [
               "src/styles.css",
               "src/features.css",
-              "src/responsive.css"
+              "src/responsive.css",
+              "src/theme.css"
             ],
             "outputPath": "dist/lac"
           },

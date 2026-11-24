@@ -1,0 +1,1564 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+      "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd"
+    },
+    {
+      "file": "Solicitud de información proyecto LATAM y el Caribe.xlsx",
+      "sha256": "18f6d017b2408067a21a125b8ae5365600d03101a5e2dff2341a85ba7e4daec2"
+    },
+    {
+      "file": "LAC-CTBT Network  (respuestas).xlsx",
+      "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09"
+    }
+  ],
+  "methodology": "Respuestas múltiples. Una respuesta por nombre declarado normalizado y país (correo si falta nombre); se conserva la más reciente. Las coincidencias de nombre se consideran posibles duplicados, no identidades verificadas. No representa todos los países ni es una encuesta estadísticamente representativa. Instituciones anfitrionas de estaciones no equivalen a autoridades NDC. Ningún perfil está validado inicialmente.",
+  "rawResponses": 21,
+  "uniqueRespondents": 20,
+  "responsePeriod": {
+    "from": "2025-08-30T08:14:23.567000",
+    "to": "2025-09-16T16:32:43.272000"
+  },
+  "institutionRows": 49,
+  "uniqueFacilityRecords": 41,
+  "priorities": [
+    {
+      "key": "NETWORKING",
+      "label": "Conexión con expertos e instituciones",
+      "mentions": 13
+    },
+    {
+      "key": "RESEARCH",
+      "label": "Investigación y colaboración académica",
+      "mentions": 13
+    },
+    {
+      "key": "TRAINING",
+      "label": "Capacitación y desarrollo de capacidades",
+      "mentions": 13
+    },
+    {
+      "key": "PROJECTS",
+      "label": "Proyectos conjuntos y financiamiento",
+      "mentions": 12
+    },
+    {
+      "key": "EXCHANGE",
+      "label": "Intercambio profesional y cultural",
+      "mentions": 11
+    },
+    {
+      "key": "FOUNDATIONS",
+      "label": "Comprensión del TPCE y su verificación",
+      "mentions": 11
+    },
+    {
+      "key": "OPERATIONS",
+      "label": "Operación y mantenimiento",
+      "mentions": 11
+    },
+    {
+      "key": "PRACTICES",
+      "label": "Intercambio de buenas prácticas",
+      "mentions": 10
+    },
+    {
+      "key": "NEWS",
+      "label": "Información y novedades regionales",
+      "mentions": 9
+    },
+    {
+      "key": "RESOURCES",
+      "label": "Equipamiento y recursos técnicos",
+      "mentions": 9
+    },
+    {
+      "key": "CAREERS",
+      "label": "Oportunidades profesionales",
+      "mentions": 8
+    },
+    {
+      "key": "MENTORING",
+      "label": "Mentoría para estudiantes y jóvenes profesionales",
+      "mentions": 7
+    },
+    {
+      "key": "SPANISH",
+      "label": "Materiales y recursos en español",
+      "mentions": 6
+    }
+  ],
+  "profiles": [
+    {
+      "code": "AR",
+      "country": "Argentina",
+      "institutions": [
+        "Autoridad Regulatoria Nuclear",
+        "Instituto Nacional de Prevención Sísmica"
+      ],
+      "facilities": [
+        {
+          "code": "RN01",
+          "location": "Buenos Aires",
+          "hostingInstitutions": [
+            "Autoridad Regulatoria Nuclear"
+          ]
+        },
+        {
+          "code": "RN02",
+          "location": "Salta",
+          "hostingInstitutions": [
+            "Autoridad Regulatoria Nuclear"
+          ]
+        },
+        {
+          "code": "RN03",
+          "location": "Bariloche",
+          "hostingInstitutions": [
+            "Autoridad Regulatoria Nuclear"
+          ]
+        },
+        {
+          "code": "AS001",
+          "location": "Coronel Fontana",
+          "hostingInstitutions": [
+            "Instituto Nacional de Prevención Sísmica"
+          ]
+        },
+        {
+          "code": "IS01",
+          "location": "Pilcaniyeu",
+          "hostingInstitutions": [
+            "Autoridad Regulatoria Nuclear"
+          ]
+        },
+        {
+          "code": "IS02",
+          "location": "Ushuaia",
+          "hostingInstitutions": [
+            "Autoridad Regulatoria Nuclear"
+          ]
+        },
+        {
+          "code": "PS01",
+          "location": "Paso Flores",
+          "hostingInstitutions": [
+            "Instituto Nacional de Prevención Sísmica"
+          ]
+        },
+        {
+          "code": "AS002",
+          "location": "Ushuaia",
+          "hostingInstitutions": [
+            "Instituto Nacional de Prevención Sísmica"
+          ]
+        }
+      ],
+      "reportedNeeds": [
+        {
+          "key": "EXCHANGE",
+          "label": "Intercambio profesional y cultural",
+          "mentions": 1
+        },
+        {
+          "key": "MENTORING",
+          "label": "Mentoría para estudiantes y jóvenes profesionales",
+          "mentions": 1
+        },
+        {
+          "key": "NETWORKING",
+          "label": "Conexión con expertos e instituciones",
+          "mentions": 1
+        },
+        {
+          "key": "NEWS",
+          "label": "Información y novedades regionales",
+          "mentions": 1
+        },
+        {
+          "key": "OPERATIONS",
+          "label": "Operación y mantenimiento",
+          "mentions": 1
+        },
+        {
+          "key": "PRACTICES",
+          "label": "Intercambio de buenas prácticas",
+          "mentions": 1
+        },
+        {
+          "key": "PROJECTS",
+          "label": "Proyectos conjuntos y financiamiento",
+          "mentions": 1
+        },
+        {
+          "key": "RESOURCES",
+          "label": "Equipamiento y recursos técnicos",
+          "mentions": 1
+        },
+        {
+          "key": "SPANISH",
+          "label": "Materiales y recursos en español",
+          "mentions": 1
+        },
+        {
+          "key": "TRAINING",
+          "label": "Capacitación y desarrollo de capacidades",
+          "mentions": 1
+        }
+      ],
+      "ndcInstitution": null,
+      "context": [
+        {
+          "text": "La respuesta reporta dificultades de importación y contratación, logística de mantenimiento y continuidad del conocimiento ante cambios de personal.",
+          "source": {
+            "file": "Solicitud de información proyecto LATAM y el Caribe.xlsx",
+            "sha256": "18f6d017b2408067a21a125b8ae5365600d03101a5e2dff2341a85ba7e4daec2",
+            "sheet": "Hoja 1",
+            "row": 5,
+            "column": "I"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 2
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 3
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 4
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 5
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 6
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 7
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 8
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 9
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 10
+        },
+        {
+          "file": "Solicitud de información proyecto LATAM y el Caribe.xlsx",
+          "sha256": "18f6d017b2408067a21a125b8ae5365600d03101a5e2dff2341a85ba7e4daec2",
+          "sheet": "Hoja 1",
+          "row": 5
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 4
+        }
+      ]
+    },
+    {
+      "code": "BO",
+      "country": "Bolivia",
+      "institutions": [
+        "Observatorio San Calixto"
+      ],
+      "facilities": [
+        {
+          "code": "IS08",
+          "location": "La Paz",
+          "hostingInstitutions": [
+            "Observatorio San Calixto"
+          ]
+        },
+        {
+          "code": "PS06",
+          "location": "La Paz",
+          "hostingInstitutions": [
+            "Observatorio San Calixto"
+          ]
+        },
+        {
+          "code": "AS008",
+          "location": "San Ignacio",
+          "hostingInstitutions": [
+            "Observatorio San Calixto"
+          ]
+        }
+      ],
+      "reportedNeeds": [
+        {
+          "key": "CAREERS",
+          "label": "Oportunidades profesionales",
+          "mentions": 1
+        },
+        {
+          "key": "EXCHANGE",
+          "label": "Intercambio profesional y cultural",
+          "mentions": 1
+        },
+        {
+          "key": "FOUNDATIONS",
+          "label": "Comprensión del TPCE y su verificación",
+          "mentions": 1
+        },
+        {
+          "key": "MENTORING",
+          "label": "Mentoría para estudiantes y jóvenes profesionales",
+          "mentions": 1
+        },
+        {
+          "key": "NETWORKING",
+          "label": "Conexión con expertos e instituciones",
+          "mentions": 1
+        },
+        {
+          "key": "NEWS",
+          "label": "Información y novedades regionales",
+          "mentions": 1
+        },
+        {
+          "key": "OPERATIONS",
+          "label": "Operación y mantenimiento",
+          "mentions": 1
+        },
+        {
+          "key": "PRACTICES",
+          "label": "Intercambio de buenas prácticas",
+          "mentions": 1
+        },
+        {
+          "key": "PROJECTS",
+          "label": "Proyectos conjuntos y financiamiento",
+          "mentions": 1
+        },
+        {
+          "key": "RESEARCH",
+          "label": "Investigación y colaboración académica",
+          "mentions": 1
+        },
+        {
+          "key": "TRAINING",
+          "label": "Capacitación y desarrollo de capacidades",
+          "mentions": 1
+        }
+      ],
+      "ndcInstitution": "Observatorio San Calixto (OSC)",
+      "context": [],
+      "sources": [
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 11
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 12
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 13
+        },
+        {
+          "file": "Solicitud de información proyecto LATAM y el Caribe.xlsx",
+          "sha256": "18f6d017b2408067a21a125b8ae5365600d03101a5e2dff2341a85ba7e4daec2",
+          "sheet": "Hoja 1",
+          "row": 8
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 17
+        }
+      ]
+    },
+    {
+      "code": "BR",
+      "country": "Brasil",
+      "institutions": [
+        "Seismological Observatory, University of Brasilia",
+        "Instituto de Radioproteção e Dosimetria",
+        "Centro Regional de Ciencias Nucleares do Nordeste"
+      ],
+      "facilities": [
+        {
+          "code": "PS07",
+          "location": "Brasilia",
+          "hostingInstitutions": [
+            "Seismological Observatory, University of Brasilia"
+          ]
+        },
+        {
+          "code": "RN11",
+          "location": "Rio de Janeiro",
+          "hostingInstitutions": [
+            "Instituto de Radioproteção e Dosimetria"
+          ]
+        },
+        {
+          "code": "RN12",
+          "location": "Recife",
+          "hostingInstitutions": [
+            "Centro Regional de Ciencias Nucleares do Nordeste"
+          ]
+        },
+        {
+          "code": "IS09",
+          "location": "Brasilia",
+          "hostingInstitutions": [
+            "Seismological Observatory, University of Brasilia"
+          ]
+        },
+        {
+          "code": "AS010",
+          "location": "Pitinga",
+          "hostingInstitutions": [
+            "Seismological Observatory, University of Brasilia"
+          ]
+        },
+        {
+          "code": "AS011",
+          "location": "Riachuelo",
+          "hostingInstitutions": [
+            "Seismological Observatory, University of Brasilia"
+          ]
+        }
+      ],
+      "reportedNeeds": [
+        {
+          "key": "PROJECTS",
+          "label": "Proyectos conjuntos y financiamiento",
+          "mentions": 3
+        },
+        {
+          "key": "RESEARCH",
+          "label": "Investigación y colaboración académica",
+          "mentions": 3
+        },
+        {
+          "key": "RESOURCES",
+          "label": "Equipamiento y recursos técnicos",
+          "mentions": 3
+        },
+        {
+          "key": "TRAINING",
+          "label": "Capacitación y desarrollo de capacidades",
+          "mentions": 3
+        },
+        {
+          "key": "EXCHANGE",
+          "label": "Intercambio profesional y cultural",
+          "mentions": 2
+        },
+        {
+          "key": "MENTORING",
+          "label": "Mentoría para estudiantes y jóvenes profesionales",
+          "mentions": 2
+        },
+        {
+          "key": "NETWORKING",
+          "label": "Conexión con expertos e instituciones",
+          "mentions": 2
+        },
+        {
+          "key": "NEWS",
+          "label": "Información y novedades regionales",
+          "mentions": 2
+        },
+        {
+          "key": "PRACTICES",
+          "label": "Intercambio de buenas prácticas",
+          "mentions": 2
+        },
+        {
+          "key": "FOUNDATIONS",
+          "label": "Comprensión del TPCE y su verificación",
+          "mentions": 1
+        },
+        {
+          "key": "OPERATIONS",
+          "label": "Operación y mantenimiento",
+          "mentions": 1
+        }
+      ],
+      "ndcInstitution": null,
+      "context": [],
+      "sources": [
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 14
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 15
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 16
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 17
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 18
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 19
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 20
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 18
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 19
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 20
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 21
+        }
+      ]
+    },
+    {
+      "code": "CL",
+      "country": "Chile",
+      "institutions": [
+        "Comisión Chilena de Energía Nuclear",
+        "Universidad de Chile"
+      ],
+      "facilities": [
+        {
+          "code": "RN18",
+          "location": "Punta Arenas",
+          "hostingInstitutions": [
+            "Comisión Chilena de Energía Nuclear"
+          ]
+        },
+        {
+          "code": "RN19",
+          "location": "Hanga Roa, Easter Island",
+          "hostingInstitutions": [
+            "Comisión Chilena de Energía Nuclear"
+          ]
+        },
+        {
+          "code": "HA03",
+          "location": "Juan Fernández Island",
+          "hostingInstitutions": [
+            "Comisión Chilena de Energía Nuclear"
+          ]
+        },
+        {
+          "code": "IS13",
+          "location": "Easter Island",
+          "hostingInstitutions": [
+            "Comisión Chilena de Energía Nuclear"
+          ]
+        },
+        {
+          "code": "IS14",
+          "location": "Robinson Crusoe Island",
+          "hostingInstitutions": [
+            "Comisión Chilena de Energía Nuclear"
+          ]
+        },
+        {
+          "code": "AS019",
+          "location": "Limon Verde",
+          "hostingInstitutions": [
+            "Universidad de Chile"
+          ]
+        },
+        {
+          "code": "AS018",
+          "location": "Easter Island",
+          "hostingInstitutions": [
+            "Comisión Chilena de Energía Nuclear"
+          ]
+        }
+      ],
+      "reportedNeeds": [
+        {
+          "key": "CAREERS",
+          "label": "Oportunidades profesionales",
+          "mentions": 3
+        },
+        {
+          "key": "NETWORKING",
+          "label": "Conexión con expertos e instituciones",
+          "mentions": 3
+        },
+        {
+          "key": "FOUNDATIONS",
+          "label": "Comprensión del TPCE y su verificación",
+          "mentions": 2
+        },
+        {
+          "key": "MENTORING",
+          "label": "Mentoría para estudiantes y jóvenes profesionales",
+          "mentions": 2
+        },
+        {
+          "key": "OPERATIONS",
+          "label": "Operación y mantenimiento",
+          "mentions": 2
+        },
+        {
+          "key": "PRACTICES",
+          "label": "Intercambio de buenas prácticas",
+          "mentions": 2
+        },
+        {
+          "key": "RESEARCH",
+          "label": "Investigación y colaboración académica",
+          "mentions": 2
+        },
+        {
+          "key": "SPANISH",
+          "label": "Materiales y recursos en español",
+          "mentions": 2
+        },
+        {
+          "key": "TRAINING",
+          "label": "Capacitación y desarrollo de capacidades",
+          "mentions": 2
+        },
+        {
+          "key": "EXCHANGE",
+          "label": "Intercambio profesional y cultural",
+          "mentions": 1
+        },
+        {
+          "key": "NEWS",
+          "label": "Información y novedades regionales",
+          "mentions": 1
+        },
+        {
+          "key": "PROJECTS",
+          "label": "Proyectos conjuntos y financiamiento",
+          "mentions": 1
+        }
+      ],
+      "ndcInstitution": "Comisión Chilena de Energía Nuclear (CCHEN)",
+      "context": [
+        {
+          "text": "El promotor del proyecto identifica a CCHEN como institución responsable del NDC chileno. Esto no valida automáticamente los demás datos ni concede autoridad sobre otros países.",
+          "source": {
+            "file": "Aclaración del promotor del proyecto, 16-11-2026",
+            "kind": "USER_CONTEXT"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 21
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 22
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 23
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 24
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 25
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 26
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 27
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 28
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 29
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 2
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 22
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 7
+        }
+      ]
+    },
+    {
+      "code": "CO",
+      "country": "Colombia",
+      "institutions": [
+        "Servicio Geológico Colombiano"
+      ],
+      "facilities": [
+        {
+          "code": "PS14",
+          "location": "El Rosal",
+          "hostingInstitutions": [
+            "Servicio Geológico Colombiano"
+          ]
+        }
+      ],
+      "reportedNeeds": [
+        {
+          "key": "OPERATIONS",
+          "label": "Operación y mantenimiento",
+          "mentions": 1
+        },
+        {
+          "key": "TRAINING",
+          "label": "Capacitación y desarrollo de capacidades",
+          "mentions": 1
+        }
+      ],
+      "ndcInstitution": null,
+      "context": [],
+      "sources": [
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 30
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 8
+        }
+      ]
+    },
+    {
+      "code": "CR",
+      "country": "Costa Rica",
+      "institutions": [
+        "Observatorio Vulcanológico y Sismológico"
+      ],
+      "facilities": [
+        {
+          "code": "AS025",
+          "location": "Las Juntas de Abangares",
+          "hostingInstitutions": [
+            "Observatorio Vulcanológico y Sismológico"
+          ]
+        }
+      ],
+      "reportedNeeds": [
+        {
+          "key": "EXCHANGE",
+          "label": "Intercambio profesional y cultural",
+          "mentions": 2
+        },
+        {
+          "key": "NETWORKING",
+          "label": "Conexión con expertos e instituciones",
+          "mentions": 2
+        },
+        {
+          "key": "PRACTICES",
+          "label": "Intercambio de buenas prácticas",
+          "mentions": 2
+        },
+        {
+          "key": "RESEARCH",
+          "label": "Investigación y colaboración académica",
+          "mentions": 2
+        },
+        {
+          "key": "CAREERS",
+          "label": "Oportunidades profesionales",
+          "mentions": 1
+        },
+        {
+          "key": "FOUNDATIONS",
+          "label": "Comprensión del TPCE y su verificación",
+          "mentions": 1
+        },
+        {
+          "key": "OPERATIONS",
+          "label": "Operación y mantenimiento",
+          "mentions": 1
+        },
+        {
+          "key": "PROJECTS",
+          "label": "Proyectos conjuntos y financiamiento",
+          "mentions": 1
+        },
+        {
+          "key": "RESOURCES",
+          "label": "Equipamiento y recursos técnicos",
+          "mentions": 1
+        },
+        {
+          "key": "SPANISH",
+          "label": "Materiales y recursos en español",
+          "mentions": 1
+        },
+        {
+          "key": "TRAINING",
+          "label": "Capacitación y desarrollo de capacidades",
+          "mentions": 1
+        }
+      ],
+      "ndcInstitution": null,
+      "context": [],
+      "sources": [
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 31
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 9
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 10
+        }
+      ]
+    },
+    {
+      "code": "EC",
+      "country": "Ecuador",
+      "institutions": [
+        "Instituto Oceanográfico de la Armada del Ecuador",
+        "Instituto Oceanográfico de la Armada del Ecuador; Instituto Geofisico, Escuela Politécnica Nacional"
+      ],
+      "facilities": [
+        {
+          "code": "RN24",
+          "location": "Isla Santa Cruz, Galápagos Islands",
+          "hostingInstitutions": [
+            "Instituto Oceanográfico de la Armada del Ecuador"
+          ]
+        },
+        {
+          "code": "IS20",
+          "location": "Isla Santa Cruz, Galápagos Islands",
+          "hostingInstitutions": [
+            "Instituto Oceanográfico de la Armada del Ecuador; Instituto Geofisico, Escuela Politécnica Nacional"
+          ]
+        }
+      ],
+      "reportedNeeds": [
+        {
+          "key": "CAREERS",
+          "label": "Oportunidades profesionales",
+          "mentions": 2
+        },
+        {
+          "key": "RESOURCES",
+          "label": "Equipamiento y recursos técnicos",
+          "mentions": 2
+        },
+        {
+          "key": "NETWORKING",
+          "label": "Conexión con expertos e instituciones",
+          "mentions": 1
+        },
+        {
+          "key": "OPERATIONS",
+          "label": "Operación y mantenimiento",
+          "mentions": 1
+        },
+        {
+          "key": "PROJECTS",
+          "label": "Proyectos conjuntos y financiamiento",
+          "mentions": 1
+        },
+        {
+          "key": "RESEARCH",
+          "label": "Investigación y colaboración académica",
+          "mentions": 1
+        },
+        {
+          "key": "SPANISH",
+          "label": "Materiales y recursos en español",
+          "mentions": 1
+        },
+        {
+          "key": "TRAINING",
+          "label": "Capacitación y desarrollo de capacidades",
+          "mentions": 1
+        }
+      ],
+      "ndcInstitution": null,
+      "context": [],
+      "sources": [
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 32
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 33
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 12
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 13
+        }
+      ]
+    },
+    {
+      "code": "GT",
+      "country": "Guatemala",
+      "institutions": [
+        "Instituto Nacional de Sismologia Vulcanología, Meteorología e Hidrologia"
+      ],
+      "facilities": [
+        {
+          "code": "AS037",
+          "location": "El Apazote",
+          "hostingInstitutions": [
+            "Instituto Nacional de Sismologia Vulcanología, Meteorología e Hidrologia"
+          ]
+        }
+      ],
+      "reportedNeeds": [],
+      "ndcInstitution": "Instituto Nacional de Sismología, Vulcanología, Meteorología e Hidrología (INSIVUMEH)",
+      "context": [
+        {
+          "text": "La respuesta reporta necesidades de mantenimiento correctivo y continuidad de infraestructura; estado actual pendiente de confirmar.",
+          "source": {
+            "file": "Solicitud de información proyecto LATAM y el Caribe.xlsx",
+            "sha256": "18f6d017b2408067a21a125b8ae5365600d03101a5e2dff2341a85ba7e4daec2",
+            "sheet": "Hoja 1",
+            "row": 6,
+            "column": "I"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 34
+        },
+        {
+          "file": "Solicitud de información proyecto LATAM y el Caribe.xlsx",
+          "sha256": "18f6d017b2408067a21a125b8ae5365600d03101a5e2dff2341a85ba7e4daec2",
+          "sheet": "Hoja 1",
+          "row": 6
+        }
+      ]
+    },
+    {
+      "code": "MX",
+      "country": "México",
+      "institutions": [
+        "Universidad Nacional Autónoma de México, Instituto de Geofísica",
+        "Northwestern Center of Biological Research"
+      ],
+      "facilities": [
+        {
+          "code": "AS064",
+          "location": "Colonia Cuauhtémoc Matias Romero, Oaxaca",
+          "hostingInstitutions": [
+            "Universidad Nacional Autónoma de México, Instituto de Geofísica"
+          ]
+        },
+        {
+          "code": "HA06",
+          "location": "Socorro Island",
+          "hostingInstitutions": [
+            "Universidad Nacional Autónoma de México, Instituto de Geofísica"
+          ]
+        },
+        {
+          "code": "AS065",
+          "location": "La Paz, Baja California Sur",
+          "hostingInstitutions": [
+            "Universidad Nacional Autónoma de México, Instituto de Geofísica"
+          ]
+        },
+        {
+          "code": "RN44",
+          "location": "Guerrero Negro, Baja California",
+          "hostingInstitutions": [
+            "Northwestern Center of Biological Research"
+          ]
+        },
+        {
+          "code": "AS063",
+          "location": "Tepich, Quintana Roo",
+          "hostingInstitutions": [
+            "Universidad Nacional Autónoma de México, Instituto de Geofísica"
+          ]
+        }
+      ],
+      "reportedNeeds": [
+        {
+          "key": "FOUNDATIONS",
+          "label": "Comprensión del TPCE y su verificación",
+          "mentions": 1
+        },
+        {
+          "key": "NEWS",
+          "label": "Información y novedades regionales",
+          "mentions": 1
+        },
+        {
+          "key": "OPERATIONS",
+          "label": "Operación y mantenimiento",
+          "mentions": 1
+        }
+      ],
+      "ndcInstitution": null,
+      "context": [],
+      "sources": [
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 35
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 36
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 37
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 38
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 39
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 40
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 41
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 42
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 15
+        }
+      ]
+    },
+    {
+      "code": "PA",
+      "country": "Panamá",
+      "institutions": [
+        "Universidad de Panamá"
+      ],
+      "facilities": [
+        {
+          "code": "RN50",
+          "location": "Panama City",
+          "hostingInstitutions": [
+            "Universidad de Panamá"
+          ]
+        }
+      ],
+      "reportedNeeds": [],
+      "ndcInstitution": null,
+      "context": [],
+      "sources": [
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 43
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 44
+        }
+      ]
+    },
+    {
+      "code": "PY",
+      "country": "Paraguay",
+      "institutions": [
+        "Universidad Nacional de Asunción"
+      ],
+      "facilities": [
+        {
+          "code": "PS30",
+          "location": "Villa Florida",
+          "hostingInstitutions": [
+            "Universidad Nacional de Asunción"
+          ]
+        },
+        {
+          "code": "IS41",
+          "location": "Villa Florida",
+          "hostingInstitutions": [
+            "Universidad Nacional de Asunción"
+          ]
+        }
+      ],
+      "reportedNeeds": [
+        {
+          "key": "CAREERS",
+          "label": "Oportunidades profesionales",
+          "mentions": 1
+        },
+        {
+          "key": "EXCHANGE",
+          "label": "Intercambio profesional y cultural",
+          "mentions": 1
+        },
+        {
+          "key": "FOUNDATIONS",
+          "label": "Comprensión del TPCE y su verificación",
+          "mentions": 1
+        },
+        {
+          "key": "MENTORING",
+          "label": "Mentoría para estudiantes y jóvenes profesionales",
+          "mentions": 1
+        },
+        {
+          "key": "NETWORKING",
+          "label": "Conexión con expertos e instituciones",
+          "mentions": 1
+        },
+        {
+          "key": "NEWS",
+          "label": "Información y novedades regionales",
+          "mentions": 1
+        },
+        {
+          "key": "OPERATIONS",
+          "label": "Operación y mantenimiento",
+          "mentions": 1
+        },
+        {
+          "key": "PRACTICES",
+          "label": "Intercambio de buenas prácticas",
+          "mentions": 1
+        },
+        {
+          "key": "PROJECTS",
+          "label": "Proyectos conjuntos y financiamiento",
+          "mentions": 1
+        },
+        {
+          "key": "RESEARCH",
+          "label": "Investigación y colaboración académica",
+          "mentions": 1
+        },
+        {
+          "key": "RESOURCES",
+          "label": "Equipamiento y recursos técnicos",
+          "mentions": 1
+        },
+        {
+          "key": "TRAINING",
+          "label": "Capacitación y desarrollo de capacidades",
+          "mentions": 1
+        }
+      ],
+      "ndcInstitution": "Facultad de Ciencias Exactas y Naturales de la Universidad Nacional de Asunción",
+      "context": [],
+      "sources": [
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 45
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 46
+        },
+        {
+          "file": "Solicitud de información proyecto LATAM y el Caribe.xlsx",
+          "sha256": "18f6d017b2408067a21a125b8ae5365600d03101a5e2dff2341a85ba7e4daec2",
+          "sheet": "Hoja 1",
+          "row": 7
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 5
+        }
+      ]
+    },
+    {
+      "code": "PE",
+      "country": "Perú",
+      "institutions": [
+        "Instituto Geofisico del Peru"
+      ],
+      "facilities": [
+        {
+          "code": "AS077",
+          "location": "Atahualpa",
+          "hostingInstitutions": [
+            "Instituto Geofisico del Peru"
+          ]
+        },
+        {
+          "code": "AS078",
+          "location": "Nana",
+          "hostingInstitutions": [
+            "Instituto Geofisico del Peru"
+          ]
+        }
+      ],
+      "reportedNeeds": [
+        {
+          "key": "FOUNDATIONS",
+          "label": "Comprensión del TPCE y su verificación",
+          "mentions": 2
+        },
+        {
+          "key": "NEWS",
+          "label": "Información y novedades regionales",
+          "mentions": 2
+        },
+        {
+          "key": "PROJECTS",
+          "label": "Proyectos conjuntos y financiamiento",
+          "mentions": 2
+        },
+        {
+          "key": "EXCHANGE",
+          "label": "Intercambio profesional y cultural",
+          "mentions": 1
+        },
+        {
+          "key": "NETWORKING",
+          "label": "Conexión con expertos e instituciones",
+          "mentions": 1
+        },
+        {
+          "key": "PRACTICES",
+          "label": "Intercambio de buenas prácticas",
+          "mentions": 1
+        },
+        {
+          "key": "RESEARCH",
+          "label": "Investigación y colaboración académica",
+          "mentions": 1
+        },
+        {
+          "key": "RESOURCES",
+          "label": "Equipamiento y recursos técnicos",
+          "mentions": 1
+        },
+        {
+          "key": "SPANISH",
+          "label": "Materiales y recursos en español",
+          "mentions": 1
+        },
+        {
+          "key": "TRAINING",
+          "label": "Capacitación y desarrollo de capacidades",
+          "mentions": 1
+        }
+      ],
+      "ndcInstitution": null,
+      "context": [],
+      "sources": [
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 47
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 48
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 3
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 16
+        }
+      ]
+    },
+    {
+      "code": "DO",
+      "country": "República Dominicana",
+      "institutions": [
+        "National Seismological Centre (CNS-UASD), Autonomous University Santo Domingo"
+      ],
+      "facilities": [],
+      "reportedNeeds": [
+        {
+          "key": "EXCHANGE",
+          "label": "Intercambio profesional y cultural",
+          "mentions": 2
+        },
+        {
+          "key": "FOUNDATIONS",
+          "label": "Comprensión del TPCE y su verificación",
+          "mentions": 2
+        },
+        {
+          "key": "RESEARCH",
+          "label": "Investigación y colaboración académica",
+          "mentions": 2
+        },
+        {
+          "key": "NETWORKING",
+          "label": "Conexión con expertos e instituciones",
+          "mentions": 1
+        },
+        {
+          "key": "OPERATIONS",
+          "label": "Operación y mantenimiento",
+          "mentions": 1
+        },
+        {
+          "key": "PROJECTS",
+          "label": "Proyectos conjuntos y financiamiento",
+          "mentions": 1
+        },
+        {
+          "key": "TRAINING",
+          "label": "Capacitación y desarrollo de capacidades",
+          "mentions": 1
+        }
+      ],
+      "ndcInstitution": null,
+      "context": [
+        {
+          "text": "La respuesta solicita mayor inclusión de países sin estaciones y tareas de análisis e investigación claramente definidas. La fuente indica que no posee estaciones; requiere actualización.",
+          "source": {
+            "file": "Solicitud de información proyecto LATAM y el Caribe.xlsx",
+            "sha256": "18f6d017b2408067a21a125b8ae5365600d03101a5e2dff2341a85ba7e4daec2",
+            "sheet": "Hoja 1",
+            "row": 4,
+            "column": "I"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "file": "Solicitud de información proyecto LATAM y el Caribe.xlsx",
+          "sha256": "18f6d017b2408067a21a125b8ae5365600d03101a5e2dff2341a85ba7e4daec2",
+          "sheet": "Hoja 1",
+          "row": 4
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 11
+        },
+        {
+          "file": "LAC-CTBT Network  (respuestas).xlsx",
+          "sha256": "5019a50e58c18cc93a29445f66762a44bfa80acb4cec2fb8c662d02fd467cb09",
+          "sheet": "Respuestas de formulario 1",
+          "row": 14
+        }
+      ]
+    },
+    {
+      "code": "VE",
+      "country": "Venezuela",
+      "institutions": [
+        "Fundacion Venezolana de Investigaciones Sismologicas"
+      ],
+      "facilities": [
+        {
+          "code": "AS118",
+          "location": "Puerto la Cruz",
+          "hostingInstitutions": [
+            "Fundacion Venezolana de Investigaciones Sismologicas"
+          ]
+        },
+        {
+          "code": "AS117",
+          "location": "Santo Domingo",
+          "hostingInstitutions": [
+            "Fundacion Venezolana de Investigaciones Sismologicas"
+          ]
+        }
+      ],
+      "reportedNeeds": [],
+      "ndcInstitution": null,
+      "context": [],
+      "sources": [
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 49
+        },
+        {
+          "file": "Instituciones a cargo de los CND-CTBT en LAC.xlsx",
+          "sha256": "3280578e96b54f5fbba3dbbbada93575506530d367a35d3c71016a4d1ca5b2dd",
+          "sheet": "Hoja1",
+          "row": 50
+        }
+      ]
+    }
+  ]
+}

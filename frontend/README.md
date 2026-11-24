@@ -1,4 +1,4 @@
-﻿# Frontend LAC
+# Frontend LAC
 
 Angular 21 standalone, TypeScript, Reactive/Template Forms, Router y HttpClient. Organización: core para rutas/guard/interceptor, services para REST/sesión, shared para componentes reutilizables y pages para vistas.
 
@@ -18,3 +18,11 @@ Componentes compartidos: avatar, formulario profesional, formulario NDC, PostCar
 Home carga secciones independientemente y muestra errores por sección. Actividad derivada de publicaciones existentes; populares requiere likes reales. Sin estadísticas ficticias. Fechas con hora informan la zona horaria local; sin hora conservan el día calendario.
 
 Build: frontend/dist/lac/browser. Servidor de archivos con fallback SPA a index.html y /api en el mismo origen. Consulta [README principal](../README.md) para credenciales demo, configuración, tests y límites de verificación.
+
+La ruta protegida /onboarding integra selección de ruta técnica, progreso real, evidencia, historial y gestión administrativa. Los pilotos no representan certificación CTBTO; las evidencias no forman parte del perfil público. Véase [marco funcional](../docs/onboarding-framework.md).
+
+Rutas protegidas /region y /region/:code: fichas de país con procedencia, prioridades, solicitudes/ofertas y correcciones/revisiones administrativas. Accesos desde Community y Home. No se usan afiliaciones autoseleccionadas como prueba de representación oficial. [Alcance](../docs/regional-data-and-collaboration.md).
+
+Identidad visual propia en src/theme.css, con portada y navegación renovadas. CountryEditor permite edición administrativa con vista previa; profileDifferences representa cambios institucionales de forma legible. No se requieren imágenes ni fuentes externas. [Alcance y pruebas](../docs/directory-stewardship-and-design.md).
+
+Los perfiles importados y las agrupaciones nacionales por confirmar muestran etiquetas provisionales. La fecha de importación no se presenta como ingreso efectivo a la comunidad; contactos y procedencia privada no se exponen. Se corrigieron tildes y separadores dañados en la interfaz.

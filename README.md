@@ -1,6 +1,34 @@
-﻿# LAC · Latin America and Caribbean NDC Community
+# LAC · Latin America and Caribbean NDC Community
 
 Plataforma profesional para los Centros Nacionales de Datos de Latinoamérica y el Caribe. **Fases 1–5 implementadas y verificadas progresivamente**; aplicación local, sin despliegue. Consulta [verificación por fases](docs/phase-checks.md).
+
+## Onboarding por rol técnico
+
+Se amplió la comunidad con un módulo piloto de aprendizaje estructurado en `/onboarding`: rutas para analistas NDC, operadores y gestores, hitos progresivos, evidencias propias, aprobación por administrador, historial y reevaluación configurable. Los roles técnicos no otorgan permisos administrativos. CCHEN se entiende exclusivamente como institución chilena, sin atribuciones especiales sobre otros países.
+
+El administrador del software aprueba competencias; no se permite autoaprobación. Las propuestas iniciales necesitan validación técnica y no son un currículo oficial CTBTO. Consultar un recurso o completar un hito local no equivale a acreditar un curso de CTBTO. Revisa [investigación, matriz propuesta, API y pendientes](docs/onboarding-framework.md).
+
+Para preparar el módulo: `npm.cmd run db:generate`, `npm.cmd run db:migrate` y `npm.cmd run onboarding:seed -w backend`. El último comando crea solo tres rutas versionadas, sin cuentas ni progreso ficticio. Las rutas son inmutables; el administrador crea versiones nuevas mediante la interfaz. La periodicidad de reevaluación queda sin definir en los pilotos hasta contar con criterios aprobados.
+
+## Cooperación regional y fichas de país
+
+Se incorpora `/region` con 14 fichas documentales, fuentes por fila, necesidades agregadas de la encuesta aportada y un tablero moderado de solicitudes, ofertas y comentarios para validación continua/taller NDC 2026. Acceso desde Community y Home. El diagnóstico histórico se mantiene separado de los aportes nuevos.
+
+Las instituciones anfitrionas de estaciones no se convierten automáticamente en responsables NDC. El seed regional no crea cuentas ni publica contactos; la importación privada de miembros agrega perfiles provisionales sin acceso. Correcciones y revisiones administrativas conservan historial y versión; una revisión anterior deja de figurar como vigente si cambia la ficha. Consulta [fuentes, metodología, permisos y API](docs/regional-data-and-collaboration.md).
+
+Carga optativa e idempotente: `npm.cmd run region:seed -w backend`, después de generar Prisma y aplicar las migraciones. El conjunto derivado conserva solo instituciones y agregados; los originales permanecen fuera del repositorio. La demo ya tiene las fichas cargadas. El contenido sigue pendiente de confirmación por las contrapartes y no constituye validación oficial de un país.
+
+## Gestión del directorio y nueva identidad visual
+
+Los administradores pueden editar instituciones y registros de estaciones desde **Región LAC → país → Gestionar instituciones y estaciones**, con motivo, respaldo, vista previa, historial antes/después y protección frente a cambios simultáneos. Los originales se conservan y una edición no equivale a validación oficial. En la demo se retiró la atribución incorrecta a AS018 indicada por el promotor; su anfitrión queda por confirmar.
+
+La interfaz adopta una identidad científica propia: azul profundo y celeste, portada renovada, mejor jerarquía, formularios y tarjetas coherentes y menú adaptable. No usa marca oficial CTBTO ni dependencias visuales externas. [Alcance, API, verificación y límites](docs/directory-stewardship-and-design.md).
+
+## Directorio de miembros provisionales
+
+Por solicitud del promotor se incorporaron en la demo 35 perfiles desde las planillas, asociados provisionalmente a 12 agrupaciones nacionales. Se identifican como pendientes de validación y no tienen acceso habilitado. Correos privados, sin teléfonos ni contraseñas. No se modificaron cuentas existentes y la importación puede repetirse sin duplicarlas.
+
+El archivo personal de importación permanece en `.local`, excluido de Git; no hay datos personales brutos en el seed versionado. [Fuentes, criterios de coincidencia, seguridad e instrucciones](docs/provisional-members.md). Validación de identidad/afiliación y activación quedan pendientes para producción. El seed regional anterior continúa siendo únicamente institucional/agregado.
 
 ## Arquitectura y stack
 
@@ -15,7 +43,7 @@ backend/src/
   comments/   Comentarios, respuestas y moderación
   trainings/  Capacitaciones, fechas, filtros y permisos
   prisma/     Cliente compartido
-backend/prisma/   Esquema, cuatro migraciones aditivas y seed explícito
+backend/prisma/   Esquema, ocho migraciones aditivas y seed explícito
 backend/test/     Seguridad y pruebas HTTP con PostgreSQL
 frontend/src/app/
   core/       Rutas, guard e interceptor
@@ -147,6 +175,8 @@ Las pruebas de integración rechazan conexiones sin identificador `lac_ndc_test`
 
 ## Producción y pendientes
 
-Build backend en `backend/dist`, frontend en `frontend/dist/lac/browser`. Inicia API con `npm.cmd run start -w backend`; sirve Angular con fallback SPA a `index.html` y reverse proxy del mismo origen para `/api`. Requiere HTTPS, `NODE_ENV=production` y `FRONTEND_ORIGIN` exacto. No hay despliegue configurado.
+Build backend en `backend/dist`, frontend en `frontend/dist/lac/browser`. Inicia API con `npm.cmd run start -w backend`; sirve Angular con fallback SPA a `index.html` y reverse proxy del mismo origen para `/api`. Requiere HTTPS, `NODE_ENV=production` y `FRONTEND_ORIGIN` exacto. Demo desplegada en https://lac-ctbt.com; configuración y operación en [despliegue Oracle](docs/oracle-demo-deployment.md).
 
 Pendientes fuera de las fases entregadas: recuperación/verificación de correo, cambio de contraseña, subida de imágenes (solo URL HTTPS), limpieza programada de sesiones vencidas, limitación distribuida, auditoría de moderación y validación visual en navegadores/dispositivos reales. La expiración se valida aunque no se eliminen físicamente sesiones antiguas. No hay notificaciones o mensajes privados implementados.
+
+El despliegue automático para pushes a main se define en [.github/workflows/deploy.yml](.github/workflows/deploy.yml); configuración y estado en [la guía Oracle](docs/oracle-demo-deployment.md#despliegue-automático-con-github-actions).

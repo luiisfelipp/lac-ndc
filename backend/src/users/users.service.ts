@@ -3,7 +3,7 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { ProfileDto } from './user.dto';
 import { UsersQuery } from './users.query';
-export const publicProfile = { id: true, fullName: true, country: true, position: true, institution: true, avatarUrl: true, biography: true, expertise: true, technologies: true, interests: true, createdAt: true, updatedAt: true, ndcId: true, ndc: {select:{id:true,name:true,country:true}} } satisfies Prisma.UserSelect;
+export const publicProfile = { id: true, isProvisional: true, fullName: true, country: true, position: true, institution: true, avatarUrl: true, biography: true, expertise: true, technologies: true, interests: true, createdAt: true, updatedAt: true, ndcId: true, ndc: {select:{id:true,name:true,country:true,isProvisional:true}} } satisfies Prisma.UserSelect;
 export const ownProfile = { ...publicProfile, email: true, role: true } satisfies Prisma.UserSelect;
 @Injectable()
 export class UsersService {

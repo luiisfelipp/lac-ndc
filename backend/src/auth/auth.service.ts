@@ -30,10 +30,10 @@ export class AuthService {
   async login(dto: LoginDto) {
     const user = await this.prisma.user.findUnique({ where: { email: dto.email } });
     const valid = await argon2.verify(user?.passwordHash ?? await this.dummyHash, dto.password);
-    if (!user || !valid) throw new UnauthorizedException('Correo o contraseña incorrectos.');
+    if (!user || user.isProvisional || !user.passwordHash || !valid) throw new UnauthorizedException('Correo o contraseña incorrectos.');
     const session = await this.prisma.session.create({ data: { userId: user.id, expiresAt: new Date(Date.now() + SESSION_SECONDS * 1000) } });
     const token = await this.jwt.signAsync({ sub: user.id, sid: session.id });
-    const { passwordHash, ...safe } = user;
+    const safe = await this.prisma.user.findUniqueOrThrow({where:{id:user.id},select:ownProfile});
     return { user: safe, token };
   }
   async logout(sid: string) { await this.prisma.session.deleteMany({ where: { id: sid } }); }

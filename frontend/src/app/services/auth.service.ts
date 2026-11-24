@@ -2,10 +2,11 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 export interface Profile {
- ndcId?: string | null; ndc?: {id:string;name:string;country:string}|null;
+ isProvisional?:boolean;
+ ndcId?: string | null; ndc?: {id:string;name:string;country:string;isProvisional?:boolean}|null;
  id: string; fullName: string; country: string; position: string; institution: string; avatarUrl: string | null;
  biography: string; expertise: string[]; technologies: string[]; interests: string[]; createdAt: string;
- email?: string; role?: 'USER' | 'ADMIN';
+ email?: string | null; role?: 'USER' | 'ADMIN';
 }
 export type ProfileInput = Pick<Profile, 'fullName' | 'country' | 'position' | 'institution' | 'avatarUrl' | 'biography' | 'expertise' | 'technologies' | 'interests' | 'ndcId'>;
 export function errorMessage(error: unknown): string {

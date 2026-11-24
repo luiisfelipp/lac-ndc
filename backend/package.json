@@ -8,7 +8,10 @@
     "test:integration": "jest --runInBand --testRegex=integration.spec.ts$",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate deploy",
-    "prisma:seed": "tsx prisma/seed.ts"
+    "prisma:seed": "tsx prisma/seed.ts",
+    "onboarding:seed": "tsx prisma/onboarding-seed.ts",
+    "region:seed": "tsx prisma/regional-seed.ts",
+    "members:seed": "tsx prisma/provisional-members-seed.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.1.0", "@nestjs/core": "^11.1.0", "@nestjs/platform-express": "^11.1.0",

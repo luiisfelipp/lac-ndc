@@ -3,7 +3,7 @@ import { HttpClient,HttpParams } from '@angular/common/http';
 import { Page } from './discussions.service';
 import { firstValueFrom } from 'rxjs';
 import { Profile } from './auth.service';
-export interface Ndc {id:string;name:string;country:string;institution:string;description:string;website:string|null;createdAt:string;_count:{members:number};members?:Profile[]}
+export interface Ndc {isProvisional?:boolean;id:string;name:string;country:string;institution:string;description:string;website:string|null;createdAt:string;_count:{members:number};members?:Profile[]}
 export type NdcInput=Pick<Ndc,'name'|'country'|'institution'|'description'|'website'>;
 @Injectable({providedIn:'root'}) export class CommunityService {
  private http=inject(HttpClient);

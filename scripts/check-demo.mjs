@@ -10,11 +10,11 @@ for(const role of ['ADMIN','MEMBER']){
  if(response.status!==200)throw new Error(`Falló login de ${role}: ${response.status}`);
  const user=await response.json();if(user.role!==(role==='ADMIN'?'ADMIN':'USER'))throw new Error('Rol inesperado en demo.');
  const cookie=response.headers.getSetCookie().map(c=>c.split(';')[0]).join('; ');
- for(const path of ['/users/me','/ndcs','/posts','/trainings','/users']){const r=await api(path,'GET',undefined,cookie);if(r.status!==200)throw new Error(`${path}: ${r.status}`);}
+ for(const path of ['/users/me','/ndcs','/posts','/trainings','/users','/region/countries','/region/baseline','/region/contributions']){const r=await api(path,'GET',undefined,cookie);if(r.status!==200)throw new Error(`${path}: ${r.status}`);}
  const summary=await api('/users/admin/summary','GET',undefined,cookie);if(summary.status!==(role==='ADMIN'?200:403))throw new Error('Permisos ADMIN incorrectos.');
  if((await api('/auth/logout','POST',{},cookie)).status!==204)throw new Error('Falló logout.');
  if((await api('/users/me','GET',undefined,cookie)).status!==401)throw new Error('La sesión no fue revocada.');
  console.log(`Demo ${role}: login, perfil, comunidad, búsquedas, discusiones, trainings, permisos y logout correctos.`);
 }
-for(const path of ['/','/community','/discussions','/trainings','/profile']){const r=await fetch(origin+path);if(r.status!==200)throw new Error(`Frontend ${path}: ${r.status}`);}
+for(const path of ['/','/community','/discussions','/trainings','/profile','/region','/region/CL']){const r=await fetch(origin+path);if(r.status!==200)throw new Error(`Frontend ${path}: ${r.status}`);}
 console.log('Rutas SPA y proxy de Angular correctos.');
