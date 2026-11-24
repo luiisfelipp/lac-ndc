@@ -1,6 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpContext, HttpContextToken } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
+export const SESSION_PROBE = new HttpContextToken<boolean>(() => false);
 export interface Profile {
  isProvisional?:boolean;
  ndcId?: string | null; ndc?: {id:string;name:string;country:string;isProvisional?:boolean}|null;
@@ -22,10 +23,23 @@ export class AuthService {
  readonly user = signal<Profile | null>(null);
  readonly signedIn = computed(() => !!this.user());
  private restored = false;
- async restore() {
-   if (this.restored) return !!this.user();
-   try { this.user.set(await firstValueFrom(this.http.get<Profile>('/api/users/me'))); this.restored = true; return true; }
-   catch (e) { if (e instanceof HttpErrorResponse && e.status === 401) { this.restored = true; return false; } throw e; }
+ private restoreRequest?: Promise<boolean>;
+ restore(): Promise<boolean> {
+   if (this.restored) return Promise.resolve(!!this.user());
+   return this.restoreRequest ??= this.restoreSession().finally(() => { this.restoreRequest = undefined; });
+ }
+ private async restoreSession(): Promise<boolean> {
+   try {
+     const user = await firstValueFrom(this.http.get<Profile>('/api/users/me', { context: new HttpContext().set(SESSION_PROBE, true) }));
+     if (!this.restored) { this.user.set(user); this.restored = true; }
+     return !!this.user();
+   } catch (e) {
+     if (e instanceof HttpErrorResponse && e.status === 401) {
+       if (!this.restored) { this.user.set(null); this.restored = true; }
+       return !!this.user();
+     }
+     throw e;
+   }
  }
  async login(email: string, password: string) { this.user.set(await firstValueFrom(this.http.post<Profile>('/api/auth/login', { email, password }))); this.restored = true; }
  async register(data: ProfileInput & { email: string; password: string }) { this.user.set(await firstValueFrom(this.http.post<Profile>('/api/auth/register', data))); this.restored = true; }

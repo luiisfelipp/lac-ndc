@@ -26,3 +26,11 @@ Rutas protegidas /region y /region/:code: fichas de país con procedencia, prior
 Identidad visual propia en src/theme.css, con portada y navegación renovadas. CountryEditor permite edición administrativa con vista previa; profileDifferences representa cambios institucionales de forma legible. No se requieren imágenes ni fuentes externas. [Alcance y pruebas](../docs/directory-stewardship-and-design.md).
 
 Los perfiles importados y las agrupaciones nacionales por confirmar muestran etiquetas provisionales. La fecha de importación no se presenta como ingreso efectivo a la comunidad; contactos y procedencia privada no se exponen. Se corrigieron tildes y separadores dañados en la interfaz.
+
+## Inicio público y acceso de miembros
+
+La portada /, la iniciativa /about y los recursos oficiales /resources son públicos. El directorio, las fichas regionales, las discusiones, la agenda interna, el onboarding personal y los perfiles requieren sesión. Las páginas públicas solo consultan opcionalmente /api/users/me para recuperar una sesión existente; una respuesta 401 no provoca redirección ni carga datos privados. Si la API no responde, su contenido informativo sigue disponible.
+
+El guard de miembros redirige a /login con returnUrl y el login devuelve al usuario a ese destino interno. Las peticiones privadas que pierden la sesión también redirigen al login. El dashboard conserva su contenido para usuarios autenticados y al cerrar sesión se vuelve a la portada pública. Los endpoints y permisos del backend permanecen protegidos.
+
+Las comprobaciones de navegación usan las rutas reales de Angular, HttpTestingController y el interceptor de sesión: portada anónima, recursos públicos, rutas privadas, recuperación de sesión y regreso después del login.

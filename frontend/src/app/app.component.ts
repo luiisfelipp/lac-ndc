@@ -14,13 +14,13 @@ import { AuthService, errorMessage } from './services/auth.service';
  <a routerLink="/community" routerLinkActive="active">Community</a>
  <a routerLink="/region" routerLinkActive="active">Región LAC</a>
  <button class="nav-logout" (click)="logout()" [disabled]="busy()">{{ busy() ? 'Saliendo…' : 'Logout ↗' }}</button>
- } @else { <a routerLink="/login" routerLinkActive="active">Iniciar sesión</a><a routerLink="/register" class="nav-register">Crear cuenta <span>↗</span></a> }
+ } @else { <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Inicio</a><a routerLink="/about" routerLinkActive="active">La iniciativa</a><a routerLink="/resources" routerLinkActive="active">Recursos abiertos</a><a routerLink="/login" routerLinkActive="active">Iniciar sesión</a><a routerLink="/register" class="nav-register">Crear cuenta <span>↗</span></a> }
  </nav></div></header>
  @if (error()) { <div class="global-error" role="alert">{{ error() }}</div> }
  <main id="main"><router-outlet /></main>
- <footer><span class="footer-brand">LAC <span>·</span> NDC Community</span><span>Latin America & the Caribbean</span><span>Conocimiento que nos conecta.</span></footer>
+ <footer><span class="footer-brand">LAC <span>·</span> NDC Community</span><span>Latin America & the Caribbean</span><span class="footer-links"><a routerLink="/about">La iniciativa</a><a routerLink="/resources">Recursos abiertos</a></span></footer>
 ` })
 export class AppComponent {
  readonly auth = inject(AuthService); private router = inject(Router); busy = signal(false); error = signal('');menuOpen=signal(false);
- async logout() { this.busy.set(true); this.error.set(''); try { await this.auth.logout(); await this.router.navigate(['/login']); } catch(e) { this.error.set(errorMessage(e)); } finally { this.busy.set(false); } }
+ async logout() { this.busy.set(true); this.error.set(''); try { await this.auth.logout(); await this.router.navigate(['/']); } catch(e) { this.error.set(errorMessage(e)); } finally { this.busy.set(false); } }
 }

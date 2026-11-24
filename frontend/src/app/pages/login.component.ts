@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { safeReturnUrl } from '../core/auth';
 import { AuthService, errorMessage } from '../services/auth.service';
 @Component({ standalone: true, imports: [ReactiveFormsModule, RouterLink], template: `
  <div class="auth-layout"><section class="auth-story"><div class="eyebrow"><span class="status-dot"></span> UNA RED. UNA REGIÓN.</div><h1>La ciencia avanza<br>cuando nos<br><em>conectamos.</em></h1><p>El punto de encuentro de los Centros Nacionales de Datos de Latinoamérica y el Caribe.</p>
@@ -18,5 +19,5 @@ export class LoginComponent {
  private auth = inject(AuthService); private router = inject(Router); private route = inject(ActivatedRoute);
  busy = signal(false); error = signal(this.route.snapshot.queryParamMap.has('unavailable') ? 'La API no está disponible. Inténtalo nuevamente.' : '');
  form = new FormGroup({ email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email, Validators.maxLength(254)] }), password: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(128)] }) });
- async submit() { if (this.busy()) return; if (this.form.invalid) { this.form.markAllAsTouched(); return; } this.busy.set(true); this.error.set(''); try { const { email, password } = this.form.getRawValue(); await this.auth.login(email, password); await this.router.navigate(['/']); } catch(e) { this.error.set(errorMessage(e)); } finally { this.busy.set(false); } }
+ async submit() { if (this.busy()) return; if (this.form.invalid) { this.form.markAllAsTouched(); return; } this.busy.set(true); this.error.set(''); try { const { email, password } = this.form.getRawValue(); await this.auth.login(email, password); await this.router.navigateByUrl(safeReturnUrl(this.route.snapshot.queryParamMap.get('returnUrl'))); } catch(e) { this.error.set(errorMessage(e)); } finally { this.busy.set(false); } }
 }

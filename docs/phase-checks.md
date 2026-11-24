@@ -42,3 +42,9 @@ Despliegue HTTPS en lac-ctbt.com, con PostgreSQL dedicado y servicio systemd jun
 ## GitHub Actions - 23 de noviembre de 2026
 
 Workflow para main y comprobaciones de pull requests; compilación separada de despliegue SSH restringido. Validación local: build y 33 pruebas de aplicación correctas, más seis comprobaciones de archivos de despliegue. Cuenta dedicada verificada: admite status y rechaza comandos arbitrarios. Configuración remota y publicación del código y fichas agregadas autorizadas explícitamente por el usuario. Contactos privados, secretos y respaldos excluidos de Git. El resultado de las pruebas HTTP y el despliegue automático se registra en GitHub Actions.
+
+## Portada pública y navegación - 23 de noviembre de 2026
+
+Inicio público con presentación de la iniciativa y recursos oficiales CTBTO; directorio, perfiles y funciones de participación conservan sus controles de sesión. La consulta inicial de sesión distingue al visitante de una petición privada fallida. Se conserva el destino solicitado para después del login y se evita que una consulta anterior sobrescriba una sesión recién iniciada.
+
+Build Angular correcto y 32 pruebas frontend exitosas, incluidas rutas reales con interceptor y respuestas HTTP simuladas. Sin cambios en los permisos o endpoints backend y sin publicar personas o actividad interna en las páginas abiertas. Las fuentes externas de los recursos se comprobaron en las páginas oficiales de CTBTO. Sin inspección visual en navegador real en esta verificación local.

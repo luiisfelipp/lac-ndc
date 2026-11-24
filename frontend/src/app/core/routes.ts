@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './auth';
+import { authGuard, publicGuard } from './auth';
 export const routes: Routes = [
+ {path:'about',canActivate:[publicGuard],loadComponent:()=>import('../pages/about.component').then(m=>m.AboutComponent)},
+ {path:'resources',canActivate:[publicGuard],loadComponent:()=>import('../pages/resources.component').then(m=>m.ResourcesComponent)},
  {path:'region',canActivate:[authGuard],loadComponent:()=>import('../pages/region.component').then(m=>m.RegionComponent)},
  {path:'region/:code',canActivate:[authGuard],loadComponent:()=>import('../pages/regional-country.component').then(m=>m.RegionalCountryComponent)},
  {path:'onboarding',canActivate:[authGuard],loadComponent:()=>import('../pages/onboarding.component').then(m=>m.OnboardingComponent)},
@@ -11,7 +13,7 @@ export const routes: Routes = [
  {path:'community/:id',canActivate:[authGuard],loadComponent:()=>import('../pages/ndc.component').then(m=>m.NdcComponent)},
  { path: 'login', loadComponent: () => import('../pages/login.component').then(m => m.LoginComponent) },
  { path: 'register', loadComponent: () => import('../pages/register.component').then(m => m.RegisterComponent) },
- { path: '', canActivate: [authGuard], loadComponent: () => import('../pages/home.component').then(m => m.HomeComponent) },
+ { path: '', pathMatch: 'full', canActivate: [publicGuard], loadComponent: () => import('../pages/home.component').then(m => m.HomeComponent) },
  { path: 'profile', canActivate: [authGuard], loadComponent: () => import('../pages/profile.component').then(m => m.ProfileComponent) },
  { path: 'members/:id', canActivate: [authGuard], loadComponent: () => import('../pages/member.component').then(m => m.MemberComponent) },
  { path: '**', loadComponent: () => import('../pages/not-found.component').then(m => m.NotFoundComponent) }
