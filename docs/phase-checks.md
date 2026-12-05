@@ -65,4 +65,6 @@ Selector Español / English persistente y accesible fuera del menú móvil. Cat�
 
 Traducción automática opcional de prosa mediante Translator del navegador, con detección local de idioma cuando esté disponible, descarga indicada y recuperación del original. La ausencia o fallo de la API conserva la interfaz bilingüe y el contenido original; no requiere claves ni capacidad adicional del servidor y no envía texto a servicios externos. Pruebas con plataforma simulada cubren persistencia, navegación, formularios intactos, accesibilidad, fallo de descarga, cambios de idioma durante la inicialización, escape de HTML y eliminación de caché al salir. La ejecución real del modelo depende de un navegador compatible y no se ha comprobado en este entorno.
 
-Validación local: 57 pruebas frontend correctas y compilación Angular correcta. La herramienta de navegador no estuvo disponible para inspección visual ni ejecución del traductor nativo; su integración se verifica con una plataforma simulada y la comprobación del sitio publicado se realiza por HTTPS.
+Validación local: 59 pruebas frontend correctas y compilación Angular correcta. La herramienta de navegador no estuvo disponible para inspección visual ni ejecución del traductor nativo; su integración se verifica con una plataforma simulada y la comprobación del sitio publicado se realiza por HTTPS.
+
+Las pruebas de los componentes reales de discusión verifican títulos, publicaciones, respuestas, retorno al original y conservación del borrador sin enviar. No se alteran nombres de autores.
