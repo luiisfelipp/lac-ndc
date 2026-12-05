@@ -58,3 +58,11 @@ Registro compacto sin selector ni consulta de CND, con institución y cargo opci
 Carga real de foto en Mi perfil: compresión en el navegador, validación y normalización del raster en el servidor, eliminación de metadatos y almacenamiento acotado en ProfilePhoto. El endpoint de imagen requiere sesión; el perfil expone la URL autenticada, no los bytes. Una migración aditiva permite incluir las fotos en los respaldos existentes sin cambiar permisos del sistema operativo. Los avatares HTTPS anteriores se conservan hasta reemplazarlos y guardar otros datos no revierte una foto recién cargada.
 
 Validación local: 16 pruebas unitarias backend, 45 frontend y 46 de integración HTTP correctas; seis pruebas del empaquetado de despliegue y compilación de ambas aplicaciones correctas. La migración se verificó en la base aislada de pruebas.
+
+## Interfaz bilingüe y traducción local - 4 de diciembre de 2026
+
+Selector Español / English persistente y accesible fuera del menú móvil. Catálogo local de la interfaz en páginas públicas, formularios, comunidad, región y onboarding; los identificadores, nombres, afiliaciones y valores editables conservan su contenido original. El pipe mantiene el escape de HTML de Angular y evita modificar manualmente el DOM.
+
+Traducción automática opcional de prosa mediante Translator del navegador, con detección local de idioma cuando esté disponible, descarga indicada y recuperación del original. La ausencia o fallo de la API conserva la interfaz bilingüe y el contenido original; no requiere claves ni capacidad adicional del servidor y no envía texto a servicios externos. Pruebas con plataforma simulada cubren persistencia, navegación, formularios intactos, accesibilidad, fallo de descarga, cambios de idioma durante la inicialización, escape de HTML y eliminación de caché al salir. La ejecución real del modelo depende de un navegador compatible y no se ha comprobado en este entorno.
+
+Validación local: 57 pruebas frontend correctas y compilación Angular correcta. La herramienta de navegador no estuvo disponible para inspección visual ni ejecución del traductor nativo; su integración se verifica con una plataforma simulada y la comprobación del sitio publicado se realiza por HTTPS.

@@ -82,7 +82,7 @@ describe('Public navigation and member access',()=>{
   await visitAsGuest();
   const home=harness.routeNativeElement!;
   expect(home.querySelector('h1')?.textContent).toContain('LAC CTBT');
-  expect(home.textContent).toContain('Connecting the CTBT community across');
+  expect(home.textContent).toContain('Conectando a la comunidad del TPCE');
   expect(home.textContent).toContain('Prototipo: las rutas de incorporación técnica son el primer caso de uso.');
   await harness.navigateByUrl('/about');harness.detectChanges();
   const about=harness.routeNativeElement!;

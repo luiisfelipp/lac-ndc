@@ -40,3 +40,11 @@ Las comprobaciones de navegación usan las rutas reales de Angular, HttpTestingC
 La marca es LAC CTBT Community. El alta no solicita afiliación CND y envía ndcId:null; institución y cargo son opcionales y las áreas elegidas se guardan en interests[]. Foto y biografía quedan para Mi perfil. Mostrar contraseña solo cambia la visibilidad del campo; se mantiene el mínimo de 12 caracteres.
 
 Mi perfil permite subir JPEG, PNG o WebP de hasta 5 MB. El navegador reduce y convierte la imagen a JPEG antes del envío JSON; el servidor la verifica, elimina metadatos y guarda una versión normalizada y pequeña. La foto se comparte únicamente mediante un endpoint autenticado. El correo y la contraseña siguen fuera del directorio de miembros.
+
+## Idiomas y traducción
+
+El selector Español / English permanece visible en la cabecera, guarda la preferencia localmente y actualiza el atributo `lang`. Las traducciones de la interfaz viven en `src/app/i18n/catalog.ts` y funcionan sin un servicio externo. Para nuevos textos de interfaz, añade la entrada al catálogo y usa el pipe `translate`; no traduzcas valores de formularios, nombres, afiliaciones, identificadores ni URLs.
+
+El contenido de publicaciones, descripciones y otros textos admite traducción automática local con la API Translator del navegador, cuando esté disponible. Al elegir un idioma se intenta activar el traductor; si hace falta descargar un paquete, se muestra el estado en «Acerca de la traducción». Después de recargar se puede activar desde ese menú. «Ver contenido original» la desactiva sin modificar el idioma de la interfaz. La detección de idioma se usa cuando el navegador la proporciona; en su ausencia se asume el otro idioma de esta comunidad bilingüe. No se modifica ni guarda contenido traducido en la API y no se envía a un traductor externo. En navegadores no compatibles, la interfaz continúa en ambos idiomas y el contenido de los miembros conserva su idioma original.
+
+Documentación de compatibilidad: https://developer.chrome.com/docs/ai/translator-api

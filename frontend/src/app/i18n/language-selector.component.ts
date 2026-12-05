@@ -1,0 +1,23 @@
+import {Component,inject} from '@angular/core';
+import {LanguageService} from './language.service';
+@Component({selector:'lac-language-selector',template:`
+ <label class="language-control"><span>{{english?'Language':'Idioma'}}</span><select [value]="language.language()" (change)="change($event)" aria-label="Idioma / Language"><option value="es" lang="es">Español</option><option value="en" lang="en">English</option></select></label>
+ <details class="translation-details"><summary [attr.aria-label]="english?'About translation':'Acerca de la traducción'"><span class="translation-label">{{english?'About translation':'Acerca de la traducción'}}</span><span class="translation-info-icon" aria-hidden="true">ⓘ</span></summary>
+ <div class="translation-panel">
+ <p>{{english?'The interface is available in Spanish and English. Community texts can be translated automatically on this device in compatible browsers.':'La interfaz está disponible en español e inglés. Los textos de la comunidad pueden traducirse automáticamente en este dispositivo con un navegador compatible.'}}</p>
+ <p>{{english?'Automatic translations may contain errors. You can show original content at any time; saved content and form entries are not changed.':'Las traducciones automáticas pueden contener errores. Puedes ver el contenido original en cualquier momento; el contenido guardado y los formularios no se modifican.'}}</p>
+ @switch(language.state()){
+ @case('downloading'){<p role="status">{{english?'Preparing automatic translation…':'Preparando traducción automática…'}} @if(language.progress()!==null){ {{language.progress()}}% }</p>}
+ @case('ready'){<p role="status">{{english?'Automatic translation enabled. Text stays on your device.':'Traducción automática activada. El texto permanece en tu dispositivo.'}}</p><button type="button" class="secondary" (click)="language.clearContentCache()">{{english?'Show original content':'Ver contenido original'}}</button>}
+ @case('unavailable'){<p>{{english?'This browser does not support automatic content translation. The bilingual interface remains available; community texts are shown in their original language.':'Este navegador no admite traducción automática de contenido. La interfaz bilingüe sigue disponible; los textos de la comunidad se muestran en su idioma original.'}}</p>}
+ @case('error'){<p role="status">{{english?'Automatic translation could not start. Original content is still available.':'No se pudo iniciar la traducción automática. El contenido original sigue disponible.'}}</p><button type="button" class="secondary" (click)="language.enableAutomatic()">{{english?'Retry':'Reintentar'}}</button>}
+ @default{<button type="button" class="secondary" (click)="language.enableAutomatic()">{{english?'Enable automatic content translation':'Activar traducción automática de contenido'}}</button>}
+ }
+ </div></details>
+ `,styles:[`
+ .translation-info-icon{display:none}:host{display:flex;align-items:center;gap:.7rem;position:relative;flex-shrink:0}.language-control{margin:0;gap:.25rem;font-size:.875rem}.language-control>span{font-size:.75rem;color:var(--muted)}select{font:inherit;font-size:.875rem;background:white;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.4rem .65rem;min-height:36px;max-width:8rem}.translation-details>summary{cursor:pointer;color:var(--teal);font-size:.75rem;max-width:6rem;line-height:1.4}.translation-panel{position:absolute;right:0;top:calc(100% + .75rem);width:min(25rem,calc(100vw - 2rem));z-index:100;background:white;border:1px solid var(--line);box-shadow:0 8px 24px #172f3920;border-radius:8px;padding:1.1rem}.translation-panel p{font-size:.875rem;line-height:1.6}.translation-panel p:last-child{margin-bottom:0}.translation-panel button{font-size:.875rem}@media(max-width:1150px){.translation-details>summary{max-width:4.8rem;font-size:.7rem}}@media(max-width:680px){.translation-label{display:none}.translation-info-icon{display:inline}.translation-details>summary{list-style:none;width:28px;min-height:36px;display:grid;place-items:center;font-size:1.15rem!important}.translation-details>summary::-webkit-details-marker{display:none}:host{gap:.45rem}.language-control>span{display:none}.translation-details>summary{font-size:.7rem;max-width:4rem}select{max-width:6.4rem;padding:.35rem}.translation-panel{right:-3rem}}
+ `]})
+export class LanguageSelectorComponent {
+ readonly language=inject(LanguageService);get english(){return this.language.language()==='en';}
+ change(event:Event){const value=(event.target as HTMLSelectElement).value;if(value!=='es'&&value!=='en')return;this.language.select(value);void this.language.enableAutomatic();}
+}
