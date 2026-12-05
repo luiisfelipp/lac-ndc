@@ -68,3 +68,11 @@ Traducción automática opcional de prosa mediante Translator del navegador, con
 Validación local: 59 pruebas frontend correctas y compilación Angular correcta. La herramienta de navegador no estuvo disponible para inspección visual ni ejecución del traductor nativo; su integración se verifica con una plataforma simulada y la comprobación del sitio publicado se realiza por HTTPS.
 
 Las pruebas de los componentes reales de discusión verifican títulos, publicaciones, respuestas, retorno al original y conservación del borrador sin enviar. No se alteran nombres de autores.
+
+## Activación administrativa de perfiles provisionales - 5 de diciembre de 2026
+
+Registro de correo importado con respuesta 202 y estado pendiente sin sesión. El perfil original no se sustituye ni se duplica. Panel de activaciones exclusivo de ADMIN, con comparación de identidad declarada/original y confirmación de verificación antes de aprobar. La activación conserva ID, afiliaciones y procedencia, habilita únicamente USER y registra la revisión; rechazo y nueva solicitud disponibles. Mensajes específicos de cuenta existente, solicitud pendiente y acceso bloqueado, en español e inglés. La verificación de identidad corresponde al administrador; no se prometen avisos por email.
+
+Pruebas HTTP cubren solicitud sin cookie, bloqueo de login, permisos de lectura y revisión, conservación de identidad, credenciales no expuestas, aprobación, revisión repetida, rechazo/reenvío y competencia entre solicitudes simultáneas sin sobrescribir la contraseña ganadora.
+
+Validación local: 16 pruebas unitarias backend y 50 de integración HTTP correctas; 62 pruebas frontend y la comprobación adicional de entrada directa al panel (nueve pruebas de navegación) correctas. Compilación de ambas aplicaciones correcta. No se crea ni aprueba ninguna solicitud real durante la validación.

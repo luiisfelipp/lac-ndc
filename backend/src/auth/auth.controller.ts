@@ -8,7 +8,7 @@ export class AuthController {
   constructor(private readonly auth: AuthService) {}
   private cookie(res: Response, token: string) { res.cookie('lac_session', token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/api', maxAge: SESSION_SECONDS * 1000 }); }
   @Post('register')
-  async register(@Body() dto: RegisterDto, @Res({ passthrough: true }) res: Response) { const result = await this.auth.register(dto); this.cookie(res, result.token); return result.user; }
+  async register(@Body() dto: RegisterDto, @Res({ passthrough: true }) res: Response) { const result = await this.auth.register(dto); if('pendingApproval' in result){res.status(202);return result;} this.cookie(res, result.token); return result.user; }
   @Post('login') @HttpCode(200)
   async login(@Body() dto: LoginDto, @Res({ passthrough: true }) res: Response) { const result = await this.auth.login(dto); this.cookie(res, result.token); return result.user; }
   @Post('logout') @UseGuards(AuthGuard) @HttpCode(204)

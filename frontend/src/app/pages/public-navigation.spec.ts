@@ -32,6 +32,9 @@ describe('Public navigation and member access',()=>{
   expect(TestBed.inject(AuthService).signedIn()).toBe(false);
   http.expectNone(r=>['/api/posts','/api/trainings','/api/ndcs','/api/users'].includes(r.url));
  });
+ it('restores the administrator session when opening activation requests directly',async()=>{
+  const pending=harness.navigateByUrl('/admin/registrations');const probe=await vi.waitFor(()=>http.expectOne('/api/users/me'));probe.flush({...profile,role:'ADMIN'});const requests=await vi.waitFor(()=>http.expectOne('/api/admin/registrations'));requests.flush([]);await pending;harness.detectChanges();expect(router.url).toBe('/admin/registrations');expect(harness.routeNativeElement?.textContent).toContain('Solicitudes de activación');
+ });
  it('allows introduction and official resources without signing in',async()=>{
   await visitAsGuest('/about');
   expect(router.url).toBe('/about');

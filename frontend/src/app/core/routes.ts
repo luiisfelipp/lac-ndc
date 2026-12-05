@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
-import { authGuard, publicGuard } from './auth';
+import { authGuard, publicGuard, adminGuard } from './auth';
 export const routes: Routes = [
+ {path:'admin/registrations',canActivate:[authGuard,adminGuard],loadComponent:()=>import('../pages/registrations.component').then(m=>m.RegistrationsComponent)},
  {path:'about',canActivate:[publicGuard],loadComponent:()=>import('../pages/about.component').then(m=>m.AboutComponent)},
  {path:'resources',canActivate:[publicGuard],loadComponent:()=>import('../pages/resources.component').then(m=>m.ResourcesComponent)},
  {path:'region',canActivate:[authGuard],loadComponent:()=>import('../pages/region.component').then(m=>m.RegionComponent)},

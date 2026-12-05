@@ -1,5 +1,5 @@
 import {TestBed} from '@angular/core/testing';
-import {provideRouter} from '@angular/router';
+import {provideRouter,Router} from '@angular/router';
 import {beforeEach,describe,expect,it,vi} from 'vitest';
 import {RegisterComponent} from './register.component';
 import {AuthService} from '../services/auth.service';
@@ -32,6 +32,10 @@ describe('Inclusive account registration',()=>{
   c.credentials.setValue({email:'example@example.org',password:'test-password-long'});c.profile.patchValue({fullName:'Community participant',country:'Uruguay'});
   const options=(f.nativeElement as HTMLElement).querySelectorAll('.area-options input');(options[3] as HTMLInputElement).click();(options[5] as HTMLInputElement).click();
   await c.submit();expect(auth.register.mock.calls[0][0].interests).toEqual(['Diplomacia y autoridades nacionales','Ciencia y academia']);
+ });
+ it('shows pending approval without navigating or retaining the password',async()=>{
+  auth.register.mockResolvedValue('pending');const f=TestBed.createComponent(RegisterComponent);const c=f.componentInstance;const navigate=vi.spyOn(TestBed.inject(Router),'navigate');f.detectChanges();c.credentials.setValue({email:'pending@example.org',password:'test-password-long'});c.profile.patchValue({fullName:'Pending member',country:'Chile'});await c.submit();f.detectChanges();
+  expect(c.pending()).toBe(true);expect(navigate).not.toHaveBeenCalled();expect(c.credentials.controls.password.value).toBe('');expect(f.nativeElement.textContent).toContain('Solicitud pendiente de aprobación');expect(f.nativeElement.querySelector('form')).toBeNull();
  });
  it('shows the password on request without changing its value or the minimum length',()=>{
   const f=TestBed.createComponent(RegisterComponent);const c=f.componentInstance;f.detectChanges();

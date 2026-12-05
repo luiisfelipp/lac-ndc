@@ -42,7 +42,7 @@ export class AuthService {
    }
  }
  async login(email: string, password: string) { this.user.set(await firstValueFrom(this.http.post<Profile>('/api/auth/login', { email, password }))); this.restored = true; }
- async register(data: ProfileInput & { email: string; password: string }) { this.user.set(await firstValueFrom(this.http.post<Profile>('/api/auth/register', data))); this.restored = true; }
+ async register(data: ProfileInput & { email: string; password: string }):Promise<'pending'|'active'> { const result=await firstValueFrom(this.http.post<Profile|{pendingApproval:true}>('/api/auth/register',data)); if('pendingApproval' in result)return 'pending'; this.user.set(result); this.restored=true; return 'active'; }
  async logout() { await firstValueFrom(this.http.post('/api/auth/logout', {})); this.user.set(null); this.restored = true; }
  async uploadProfilePhoto(imageBase64:string):Promise<string> {
    const result=await firstValueFrom(this.http.post<{avatarUrl:string}>('/api/users/me/photo',{imageBase64}));

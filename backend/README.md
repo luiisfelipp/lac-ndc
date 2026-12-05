@@ -28,3 +28,9 @@ Importación privada de miembros: npm.cmd run members:seed -w backend. Datos en 
 ## Fotos de perfil
 
 La migración 202612040001_profile_photos añade una foto raster por usuario (BYTEA, máximo 64 KiB, eliminación en cascada). POST /api/users/me/photo recibe imageBase64 en JSON, exige sesión y el origen permitido y fija la propiedad al usuario de la sesión. GET /api/users/:id/photo exige sesión y entrega JPEG con caché privada/no-store. sharp verifica dimensiones y formato, elimina metadatos y normaliza a un máximo de 512 px. Las fotos no se incluyen en las respuestas JSON de perfiles. La conexión existente a PostgreSQL y sus copias ya incluyen este contenido; no requiere carpetas persistentes ni cambios en Nginx o systemd.
+
+## Activación de perfiles importados
+
+El registro con un correo de un perfil provisional crea una `RegistrationRequest` pendiente y responde HTTP 202 sin emitir cookie ni modificar el perfil importado. La contraseña se guarda con Argon2 exclusivamente en la solicitud hasta la aprobación. Repetir un registro pendiente devuelve 409 sin sustituir esa contraseña. Una cuenta activa duplicada informa que se debe iniciar sesión. Los correos nuevos mantienen el registro habitual.
+
+Un ADMIN revisa `/admin/registrations` en la web. Los endpoints `/api/admin/registrations`, `/:id/approve` y `/:id/reject` verifican sesión y rol. Debe contrastar la identidad por un canal institucional: esta versión no envía correos ni verifica automáticamente la titularidad del buzón. La aprobación conserva el ID, procedencia, afiliaciones y datos profesionales originales; habilita rol USER y registra administrador/fecha. No acredita representación institucional. La persona puede editar su perfil al acceder. Se elimina el hash de la solicitud al aprobar o rechazar y se invalidan sesiones previas al activar. El rechazo permite volver a solicitar el registro. Las importaciones posteriores omiten identidades existentes.

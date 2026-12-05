@@ -671,7 +671,31 @@ export const ENGLISH: Readonly<Record<string,string>> = {
  "Perfil no encontrado.": "Profile not found.",
  "Solo el autor o un administrador pueden modificar esta discusión.": "Only the author or an administrator can modify this discussion.",
  "Solo el autor puede aceptar una respuesta.": "Only the author can accept an answer.",
- "La respuesta no pertenece a esta discusión.": "The reply does not belong to this discussion."
+ "La respuesta no pertenece a esta discusión.": "The reply does not belong to this discussion.",
+ "Solicitud pendiente de aprobación": "Request awaiting approval",
+ "Tu solicitud fue recibida. Un administrador verificará tu identidad antes de activar el perfil existente. Tras la aprobación podrás iniciar sesión con la contraseña que elegiste. No necesitas registrarte otra vez.": "Your request was received. An administrator will verify your identity before activating the existing profile. Once approved, you can sign in with the password you chose. You do not need to register again.",
+ "Este correo ya tiene una cuenta. Inicia sesión.": "This email already has an account. Please sign in.",
+ "Este correo ya tiene una cuenta o solicitud. Inicia sesión o consulta al administrador.": "This email already has an account or request. Sign in or contact the administrator.",
+ "Ya existe una solicitud pendiente para este correo. Espera la revisión del administrador.": "A request is already pending for this email. Please wait for administrator review.",
+ "Tu solicitud está pendiente de aprobación del administrador. Todavía no puedes iniciar sesión.": "Your request is awaiting administrator approval. You cannot sign in yet.",
+ "Activaciones": "Activations",
+ "Solicitudes de activación": "Activation requests",
+ "Datos del solicitante": "Applicant details",
+ "Perfil importado existente": "Existing imported profile",
+ "Cargando solicitudes…": "Loading requests…",
+ "Confirmar activación": "Confirm activation",
+ "Aprobar activación": "Approve activation",
+ "Rechazar solicitud": "Reject request",
+ "No hay solicitudes pendientes.": "No pending requests.",
+ "Actualizar": "Refresh",
+ "Verifica la identidad del solicitante por un canal institucional antes de aprobar. La aprobación conserva el perfil importado y habilita una cuenta de miembro, sin permisos de administrador.": "Verify the applicant’s identity through an institutional channel before approving. Approval preserves the imported profile and enables a member account, without administrator permissions.",
+ "¿Confirmas que verificaste la identidad y que corresponde activar este perfil?": "Do you confirm that you verified the identity and this profile should be activated?",
+ "Perfil activado. La persona ya puede iniciar sesión.": "Profile activated. The person can now sign in.",
+ "Solicitud rechazada. El perfil continúa provisional.": "Request rejected. The profile remains provisional.",
+ "Solicitud no encontrada.": "Request not found.",
+ "Otro administrador debe revisar tu solicitud.": "Another administrator must review your request.",
+ "Esta solicitud ya fue revisada.": "This request has already been reviewed.",
+ "El perfil cambió. Revisa la solicitud nuevamente.": "The profile changed. Review the request again."
 };
 
 export const SPANISH: Readonly<Record<string,string>> = {

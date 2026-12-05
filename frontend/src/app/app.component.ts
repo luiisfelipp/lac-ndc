@@ -16,6 +16,7 @@ import { AuthService, errorMessage } from './services/auth.service';
  <a routerLink="/profile" routerLinkActive="active">{{ "Profile" | translate }}</a>
  <a routerLink="/community" routerLinkActive="active">{{ "Community" | translate }}</a>
  <a routerLink="/region" routerLinkActive="active">{{ "Región LAC" | translate }}</a>
+ @if(auth.user()?.role==='ADMIN'){<a routerLink="/admin/registrations">{{'Activaciones'|translate}}</a>}
  <button class="nav-logout" (click)="logout()" [disabled]="busy()">{{ (busy() ? 'Saliendo…' : 'Logout ↗') | translate }}</button>
  } @else { <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">{{ "Inicio" | translate }}</a><a routerLink="/about" routerLinkActive="active">{{ "La iniciativa" | translate }}</a><a routerLink="/resources" routerLinkActive="active">{{ "Recursos abiertos" | translate }}</a><a routerLink="/login" routerLinkActive="active">{{ "Iniciar sesión" | translate }}</a><a routerLink="/register" class="nav-register">{{ "Crear cuenta" | translate }} <span>↗</span></a> }
  </nav></div></header>

@@ -15,6 +15,7 @@ export const authGuard: CanActivateFn = async (_route, state) => {
  try { return await auth.restore() || router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } }); }
  catch { return router.createUrlTree(['/login'], { queryParams: { unavailable: '1', returnUrl: state.url } }); }
 };
+export const adminGuard:CanActivateFn=async()=>{const auth=inject(AuthService),router=inject(Router);try{await auth.restore();return auth.user()?.role==='ADMIN'||router.createUrlTree(['/']);}catch{return router.createUrlTree(['/login'],{queryParams:{unavailable:'1'}});}};
 export function safeReturnUrl(value: string | null): string {
  return value && value.startsWith('/') && !value.startsWith('//') && !value.includes('\\') && !/[\u0000-\u001f]/.test(value) ? value : '/';
 }
