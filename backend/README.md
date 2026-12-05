@@ -24,3 +24,7 @@ Módulo region: fichas documentales, diagnóstico agregado, aportes moderados y 
 Edición institucional: PATCH /api/region/countries/:code (ADMIN), con versión esperada, respaldo y snapshots transaccionales en RegionalProfileChange. [Documentación](../docs/directory-stewardship-and-design.md).
 
 Importación privada de miembros: npm.cmd run members:seed -w backend. Datos en .local, credenciales ausentes y login/JWT bloqueados mientras isProvisional=true. [Alcance y validación pendiente](../docs/provisional-members.md).
+
+## Fotos de perfil
+
+La migración 202612040001_profile_photos añade una foto raster por usuario (BYTEA, máximo 64 KiB, eliminación en cascada). POST /api/users/me/photo recibe imageBase64 en JSON, exige sesión y el origen permitido y fija la propiedad al usuario de la sesión. GET /api/users/:id/photo exige sesión y entrega JPEG con caché privada/no-store. sharp verifica dimensiones y formato, elimina metadatos y normaliza a un máximo de 512 px. Las fotos no se incluyen en las respuestas JSON de perfiles. La conexión existente a PostgreSQL y sus copias ya incluyen este contenido; no requiere carpetas persistentes ni cambios en Nginx o systemd.

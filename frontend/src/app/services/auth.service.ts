@@ -44,7 +44,17 @@ export class AuthService {
  async login(email: string, password: string) { this.user.set(await firstValueFrom(this.http.post<Profile>('/api/auth/login', { email, password }))); this.restored = true; }
  async register(data: ProfileInput & { email: string; password: string }) { this.user.set(await firstValueFrom(this.http.post<Profile>('/api/auth/register', data))); this.restored = true; }
  async logout() { await firstValueFrom(this.http.post('/api/auth/logout', {})); this.user.set(null); this.restored = true; }
- async save(data: ProfileInput) { this.user.set(await firstValueFrom(this.http.patch<Profile>('/api/users/me', data))); }
+ async uploadProfilePhoto(imageBase64:string):Promise<string> {
+   const result=await firstValueFrom(this.http.post<{avatarUrl:string}>('/api/users/me/photo',{imageBase64}));
+   this.user.update(user=>user?{...user,avatarUrl:result.avatarUrl}:user);
+   return result.avatarUrl;
+ }
+ async save(data: ProfileInput) {
+   // Photo updates have their own endpoint; stale form fields must never revert them.
+   const {avatarUrl:_avatarUrl,...professional}=data;
+   const saved=await firstValueFrom(this.http.patch<Profile>('/api/users/me',professional));
+   this.user.set({...saved,avatarUrl:this.user()?.avatarUrl??saved.avatarUrl});
+ }
  profile(id: string) { return firstValueFrom(this.http.get<Profile>(`/api/users/${encodeURIComponent(id)}`)); }
  summary() { return firstValueFrom(this.http.get<{ members: number }>('/api/users/admin/summary')); }
  clear() { this.user.set(null); this.restored = true; }

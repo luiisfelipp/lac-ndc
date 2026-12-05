@@ -78,6 +78,19 @@ describe('Public navigation and member access',()=>{
   expect(harness.routeNativeElement?.textContent).toContain('Hola, Ana.');
   expect(harness.routeNativeElement?.textContent).toContain('Últimas discusiones');
  });
+ it('introduces the broader CTBT community and marks the technical demo as a prototype',async()=>{
+  await visitAsGuest();
+  const home=harness.routeNativeElement!;
+  expect(home.querySelector('h1')?.textContent).toContain('LAC CTBT');
+  expect(home.textContent).toContain('Connecting the CTBT community across');
+  expect(home.textContent).toContain('Prototipo: las rutas de incorporación técnica son el primer caso de uso.');
+  await harness.navigateByUrl('/about');harness.detectChanges();
+  const about=harness.routeNativeElement!;
+  for(const audience of ['Diplomacia y autoridades nacionales','Inspecciones in situ (OSI)','Ciencia y academia','Proveedores técnicos'])expect(about.textContent).toContain(audience);
+  expect(about.textContent).toContain('SEGUNDA ETAPA');
+  expect(about.textContent).toContain('CTBTO/OTPCE');
+  expect(about.textContent).toContain('no constituyen un aval institucional');
+ });
  it('only accepts internal return destinations',()=>{
   expect(safeReturnUrl('/discussions?sort=popular')).toBe('/discussions?sort=popular');
   for(const target of [null,'https://outside.example','//outside.example','/\\outside.example','/\ninvalid'])expect(safeReturnUrl(target)).toBe('/');

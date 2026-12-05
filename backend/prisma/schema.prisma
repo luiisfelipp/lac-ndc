@@ -12,6 +12,7 @@ enum Role {
 model User {
   id           String   @id @default(uuid()) @db.Uuid
   email        String?  @unique @db.VarChar(254)
+  profilePhoto ProfilePhoto?
   passwordHash String?
   role         Role     @default(USER)
   isProvisional Boolean @default(false)
@@ -42,6 +43,12 @@ model User {
   likes PostLike[]
   trainings Training[]
   @@index([ndcId])
+}
+model ProfilePhoto {
+  userId String @id @db.Uuid
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content Bytes
+  updatedAt DateTime @updatedAt
 }
 model Ndc {
   isProvisional Boolean @default(false)

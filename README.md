@@ -1,6 +1,6 @@
-# LAC · Latin America and Caribbean NDC Community
+# LAC CTBT Community
 
-Plataforma profesional para los Centros Nacionales de Datos de Latinoamérica y el Caribe. **Fases 1–5 implementadas y verificadas progresivamente**; aplicación local, sin despliegue. Consulta [verificación por fases](docs/phase-checks.md).
+Comunidad para quienes implementan, representan, estudian y apoyan el TPCE/CTBT en Latinoamérica y el Caribe. Demo publicada en https://lac-ctbt.com. **Prototipo: las rutas de incorporación técnica son el primer caso de uso.** Consulta [verificación por fases](docs/phase-checks.md).
 
 ## Onboarding por rol técnico
 
@@ -180,3 +180,9 @@ Build backend en `backend/dist`, frontend en `frontend/dist/lac/browser`. Inicia
 Pendientes fuera de las fases entregadas: recuperación/verificación de correo, cambio de contraseña, subida de imágenes (solo URL HTTPS), limpieza programada de sesiones vencidas, limitación distribuida, auditoría de moderación y validación visual en navegadores/dispositivos reales. La expiración se valida aunque no se eliminen físicamente sesiones antiguas. No hay notificaciones o mensajes privados implementados.
 
 El despliegue automático para pushes a main se define en [.github/workflows/deploy.yml](.github/workflows/deploy.yml); configuración y estado en [la guía Oracle](docs/oracle-demo-deployment.md#despliegue-automático-con-github-actions).
+
+## Participación en la comunidad CTBT
+
+El registro no requiere pertenecer a un CND ni consulta su directorio para crear una cuenta. Pide nombre, país, correo y contraseña; institución y cargo son opcionales. Las áreas de trabajo o interés admiten selección múltiple y se guardan en interests[], sin conferir permisos, afiliaciones ni acreditaciones. La foto y la biografía se completan después, desde Mi perfil.
+
+La portada y La iniciativa incluyen diplomacia/autoridades nacionales, OSI, ciencia/academia y proveedores técnicos, además de los perfiles técnicos del piloto. El directorio ampliado con filtros por institución/área, la distinción Autoridad Nacional/misión/CND en fichas y el espacio específico de proveedores son propuestas de segunda etapa. El sitio explica que la iniciativa es impulsada por personal de CCHEN desde Chile y es independiente de los portales oficiales CTBTO/OTPCE. La inclusión de proveedores no equivale a un aval ni concede acceso a datos restringidos.

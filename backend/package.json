@@ -1,5 +1,7 @@
 {
-  "name": "@lac/backend", "version": "0.1.0", "private": true,
+  "name": "@lac/backend",
+  "version": "0.1.0",
+  "private": true,
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/main.js",
@@ -14,16 +16,47 @@
     "members:seed": "tsx prisma/provisional-members-seed.ts"
   },
   "dependencies": {
-    "@nestjs/common": "^11.1.0", "@nestjs/core": "^11.1.0", "@nestjs/platform-express": "^11.1.0",
-    "@nestjs/jwt": "^11.0.0", "@nestjs/throttler": "^6.4.0",
-    "@prisma/client": "6.19.0", "argon2": "^0.44.0", "class-transformer": "^0.5.1",
-    "class-validator": "^0.14.2", "cookie-parser": "^1.4.7", "dotenv": "^17.2.0", "helmet": "^8.1.0",
-    "reflect-metadata": "^0.2.2", "rxjs": "^7.8.2"
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/jwt": "^11.0.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@nestjs/throttler": "^6.4.0",
+    "@prisma/client": "6.19.0",
+    "argon2": "^0.44.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.0",
+    "helmet": "^8.1.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "sharp": "0.35.6"
   },
   "devDependencies": {
-    "prisma": "6.19.0", "typescript": "~5.9.3", "tsx": "^4.20.0", "ts-node": "^10.9.2", "jest": "^30.2.0", "ts-jest": "^29.4.5",
-    "@types/jest": "^30.0.0", "@types/node": "^22.15.0", "@types/express": "^5.0.0", "@types/cookie-parser": "^1.4.9",
-    "supertest": "^7.1.4", "@types/supertest": "^6.0.3", "@nestjs/testing": "^11.1.0"
+    "@nestjs/testing": "^11.1.0",
+    "@types/cookie-parser": "^1.4.9",
+    "@types/express": "^5.0.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.15.0",
+    "@types/supertest": "^6.0.3",
+    "jest": "^30.2.0",
+    "prisma": "6.19.0",
+    "supertest": "^7.1.4",
+    "ts-jest": "^29.4.5",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3"
   },
-  "jest": {"testEnvironment": "node", "transform": {"^.+\\.tsx?$": ["ts-jest", {"tsconfig": "tsconfig.json"}]}, "testRegex": ".*\\.spec\\.ts$"}
+  "jest": {
+    "testEnvironment": "node",
+    "transform": {
+      "^.+\\.tsx?$": [
+        "ts-jest",
+        {
+          "tsconfig": "tsconfig.json"
+        }
+      ]
+    },
+    "testRegex": ".*\\.spec\\.ts$"
+  }
 }

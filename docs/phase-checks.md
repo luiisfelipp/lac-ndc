@@ -48,3 +48,13 @@ Workflow para main y comprobaciones de pull requests; compilación separada de d
 Inicio público con presentación de la iniciativa y recursos oficiales CTBTO; directorio, perfiles y funciones de participación conservan sus controles de sesión. La consulta inicial de sesión distingue al visitante de una petición privada fallida. Se conserva el destino solicitado para después del login y se evita que una consulta anterior sobrescriba una sesión recién iniciada.
 
 Build Angular correcto y 32 pruebas frontend exitosas, incluidas rutas reales con interceptor y respuestas HTTP simuladas. Sin cambios en los permisos o endpoints backend y sin publicar personas o actividad interna en las páginas abiertas. Las fuentes externas de los recursos se comprobaron en las páginas oficiales de CTBTO. Sin inspección visual en navegador real en esta verificación local.
+
+## Comunidad CTBT y registro inclusivo - 4 de diciembre de 2026
+
+La marca pública pasa a LAC CTBT Community. Portada e iniciativa incluyen diplomacia/autoridades, OSI, ciencia/academia y proveedores; el onboarding técnico sigue identificado como primer caso de uso del prototipo. No se atribuyen nuevas rutas ni avales institucionales a esos ámbitos. Se amplía la información pública del TPCE y se distingue la iniciativa de los portales oficiales CTBTO/OTPCE.
+
+Registro compacto sin selector ni consulta de CND, con institución y cargo opcionales, áreas de interés múltiples, contraseña de al menos 12 caracteres y control para mostrarla. Foto y biografía se completan después. Las pruebas incluyen alta diplomática y de proveedor sin CND, persistencia de intereses y permisos de miembro ordinario.
+
+Carga real de foto en Mi perfil: compresión en el navegador, validación y normalización del raster en el servidor, eliminación de metadatos y almacenamiento acotado en ProfilePhoto. El endpoint de imagen requiere sesión; el perfil expone la URL autenticada, no los bytes. Una migración aditiva permite incluir las fotos en los respaldos existentes sin cambiar permisos del sistema operativo. Los avatares HTTPS anteriores se conservan hasta reemplazarlos y guardar otros datos no revierte una foto recién cargada.
+
+Validación local: 16 pruebas unitarias backend, 45 frontend y 46 de integración HTTP correctas; seis pruebas del empaquetado de despliegue y compilación de ambas aplicaciones correctas. La migración se verificó en la base aislada de pruebas.

@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService, errorMessage } from './services/auth.service';
 @Component({ selector: 'app-root', imports: [RouterLink, RouterLinkActive, RouterOutlet], template: `
- <header class="site-header"><div class="nav-wrap"><a class="brand" routerLink="/" aria-label="LAC, inicio"><svg class="brand-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="1.5"/><ellipse cx="20" cy="20" rx="7" ry="16" stroke="currentColor" stroke-width="1.2"/><path d="M4 20h32M7 11h26M7 29h26" stroke="currentColor" stroke-width="1.2"/><circle cx="30" cy="10" r="4" fill="currentColor" stroke="white" stroke-width="2"/></svg><span class="brand-mark">LAC<span class="brand-dot"></span></span><span class="brand-sub">NDC COMMUNITY</span></a>
+ <header class="site-header"><div class="nav-wrap"><a class="brand" routerLink="/" aria-label="LAC CTBT Community, inicio"><svg class="brand-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="1.5"/><ellipse cx="20" cy="20" rx="7" ry="16" stroke="currentColor" stroke-width="1.2"/><path d="M4 20h32M7 11h26M7 29h26" stroke="currentColor" stroke-width="1.2"/><circle cx="30" cy="10" r="4" fill="currentColor" stroke="white" stroke-width="2"/></svg><span class="brand-mark">LAC<span class="brand-dot"></span></span><span class="brand-sub">CTBT COMMUNITY</span></a>
  <button class="mobile-toggle secondary" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-controls="main-navigation">{{menuOpen()?'Cerrar ✕':'Menú ☰'}}</button>
  <nav id="main-navigation" aria-label="Navegación principal" [class.mobile-open]="menuOpen()" (click)="menuOpen.set(false)">
  @if (auth.signedIn()) {
@@ -18,7 +18,7 @@ import { AuthService, errorMessage } from './services/auth.service';
  </nav></div></header>
  @if (error()) { <div class="global-error" role="alert">{{ error() }}</div> }
  <main id="main"><router-outlet /></main>
- <footer><span class="footer-brand">LAC <span>·</span> NDC Community</span><span>Latin America & the Caribbean</span><span class="footer-links"><a routerLink="/about">La iniciativa</a><a routerLink="/resources">Recursos abiertos</a></span></footer>
+ <footer><span class="footer-brand">LAC <span>·</span> CTBT Community</span><span>Latin America & the Caribbean</span><span class="footer-links"><a routerLink="/about">La iniciativa</a><a routerLink="/resources">Recursos abiertos</a></span></footer><p class="site-context">Iniciativa de comunidad impulsada desde Chile por personal de CCHEN. Independiente de los portales oficiales CTBTO/OTPCE.</p>
 ` })
 export class AppComponent {
  readonly auth = inject(AuthService); private router = inject(Router); busy = signal(false); error = signal('');menuOpen=signal(false);

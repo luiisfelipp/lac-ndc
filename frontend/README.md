@@ -34,3 +34,9 @@ La portada /, la iniciativa /about y los recursos oficiales /resources son públ
 El guard de miembros redirige a /login con returnUrl y el login devuelve al usuario a ese destino interno. Las peticiones privadas que pierden la sesión también redirigen al login. El dashboard conserva su contenido para usuarios autenticados y al cerrar sesión se vuelve a la portada pública. Los endpoints y permisos del backend permanecen protegidos.
 
 Las comprobaciones de navegación usan las rutas reales de Angular, HttpTestingController y el interceptor de sesión: portada anónima, recursos públicos, rutas privadas, recuperación de sesión y regreso después del login.
+
+## Comunidad CTBT y alta inclusiva
+
+La marca es LAC CTBT Community. El alta no solicita afiliación CND y envía ndcId:null; institución y cargo son opcionales y las áreas elegidas se guardan en interests[]. Foto y biografía quedan para Mi perfil. Mostrar contraseña solo cambia la visibilidad del campo; se mantiene el mínimo de 12 caracteres.
+
+Mi perfil permite subir JPEG, PNG o WebP de hasta 5 MB. El navegador reduce y convierte la imagen a JPEG antes del envío JSON; el servidor la verifica, elimina metadatos y guarda una versión normalizada y pequeña. La foto se comparte únicamente mediante un endpoint autenticado. El correo y la contraseña siguen fuera del directorio de miembros.
